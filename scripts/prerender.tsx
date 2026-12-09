@@ -1,0 +1,50 @@
+import React from 'react';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { renderToString } from 'react-dom/server';
+import { loadEnv } from 'vite';
+import App, { pages } from '../src/App';
+import { blogPosts } from '../src/blogData';
+import { categoryFaqs } from '../src/CategoryEditorial';
+const template = await readFile('dist/index.html', 'utf8');
+const configured = process.env.SITE_URL ?? loadEnv('production', process.cwd(), 'SITE_URL').SITE_URL;
+let origin: string | undefined;
+if (configured) {
+  const url = new URL(configured);
+  if (url.protocol !== 'https:' || url.pathname !== '/' || url.search || url.hash || url.username || url.password) throw new Error('SITE_URL must be an HTTPS origin without path, query or credentials');
+  origin = url.origin;
+}
+const verification = process.env.GOOGLE_SITE_VERIFICATION ?? loadEnv('production', process.cwd(), 'GOOGLE_SITE_VERIFICATION').GOOGLE_SITE_VERIFICATION;
+if (process.argv.includes('--production') && !origin) throw new Error('Production requires SITE_URL in .env');
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
+const organization = origin ? { '@type': 'Organization', '@id': `${origin}/#organization`, name: 'MONOCHA', url: origin + '/', logo: { '@type': 'ImageObject', url: `${origin}/images/brand-stacked.png` }, sameAs: ['https://www.instagram.com/monocha.heidenheim/'] } : undefined;
+const heroes: Record<string, string> = {'/':'bubble-tea-hero.jpg','/bubble-tea/':'bubble-tea-category.jpg','/matcha/':'IMG_1687.jpg','/sushi/':'table-bowls-11.jpg','/banh-mi/':'IMG_1639.jpg','/kaffee/':'IMG_1680.jpg','/ueber-monocha/':'IMG_1830.jpg'};
+for (const page of [...pages, { path: '/404/', title: 'Seite nicht gefunden | MONOCHA', description: 'Diese Seite gibt es nicht.' }]) {
+  const notFound = page.path === '/404/';
+  const post = blogPosts.find(item => page.path === `/blog/${item.slug}/`);
+  const imageFile = post?.image ?? heroes[page.path] ?? 'IMG_1830.jpg';
+  const canonical = origin && !notFound ? `${origin}${page.path}` : undefined;
+  const imageUrl = origin ? `${origin}/images/${imageFile}` : undefined;
+  const meta = `${verification && page.path === '/' ? `<meta name="google-site-verification" content="${escape(verification)}">` : ''}<meta name="description" content="${escape(page.description)}"><meta name="robots" content="${notFound || !origin ? 'noindex, follow' : 'index, follow, max-image-preview:large'}"><meta property="og:title" content="${escape(page.title)}"><meta property="og:description" content="${escape(page.description)}"><meta property="og:type" content="${post ? 'article' : 'website'}"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="MONOCHA"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(page.title)}"><meta name="twitter:description" content="${escape(page.description)}">${canonical ? `<link rel="canonical" href="${escape(canonical)}"><meta property="og:url" content="${escape(canonical)}"><meta property="og:image" content="${escape(imageUrl!)}"><meta property="og:image:alt" content="${escape(post?.alt ?? 'MONOCHA in Heidenheim')}"><meta name="twitter:image" content="${escape(imageUrl!)}">` : ''}`;
+  const schema = post ? { '@type':'BlogPosting', '@id':`${canonical}#article`, headline:post.title, description:post.description, image:imageUrl, mainEntityOfPage:canonical, inLanguage:'de', author:organization, publisher:organization } : { '@type':page.path === '/blog/' ? 'CollectionPage' : page.path === '/ueber-monocha/' ? 'AboutPage' : 'WebPage', '@id':canonical, name:page.title,description:page.description,url:canonical,inLanguage:'de',isPartOf:{'@id':`${origin}/#website`}, ...(page.path === '/blog/' ? {hasPart:blogPosts.map(item=>({'@type':'BlogPosting',headline:item.title,url:`${origin}/blog/${item.slug}/`}))} : {}) };
+  const crumbItems = [{'@type':'ListItem',position:1,name:'Startseite',item:origin+'/'}, ...(post ? [{'@type':'ListItem',position:2,name:'Blog',item:origin+'/blog/'},{'@type':'ListItem',position:3,name:post.title,item:canonical}] : [{'@type':'ListItem',position:2,name:page.title,item:canonical}])];
+  const graph: unknown[] = [schema];
+  if (categoryFaqs[page.path]?.length) graph.push({'@type':'FAQPage','@id':`${canonical}#faq`,mainEntity:categoryFaqs[page.path].map(f=>({'@type':'Question',name:f.question,acceptedAnswer:{'@type':'Answer',text:f.answer}}))});
+  if (page.path === '/') graph.push(organization, {'@type':'Restaurant','@id':`${origin}/#restaurant`,name:'MONOCHA',url:origin+'/',image:`${origin}/images/monocha-winter-studio.jpg`,servesCuisine:['Bubble Tea','Matcha','Sushi','Kaffee','Asiatisch'],priceRange:'€',menu:`${origin}/speisekarte/`,address:{'@type':'PostalAddress',streetAddress:'Karlstraße 12 (Schloss Arkaden)',postalCode:'89518',addressLocality:'Heidenheim an der Brenz',addressCountry:'DE'},openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'09:30',closes:'19:00'}],hasMap:'https://www.google.com/maps/search/?api=1&query=MONOCHA%20Karlstra%C3%9Fe%2012%20Heidenheim',sameAs:['https://www.instagram.com/monocha.heidenheim/'],parentOrganization:{'@id':`${origin}/#organization`}}, {'@type':'WebSite','@id':`${origin}/#website`,url:origin+'/',name:'MONOCHA',inLanguage:'de',publisher:{'@id':`${origin}/#organization`}});
+  if (post || ['/bubble-tea/','/matcha/','/sushi/','/banh-mi/','/kaffee/'].includes(page.path)) graph.push({'@type':'BreadcrumbList',itemListElement:crumbItems});
+  const structuredData = canonical ? `<script type="application/ld+json">${json({'@context':'https://schema.org','@graph':graph})}</script>` : '';
+  const hero = post?.image ?? heroes[page.path];
+  const preload = hero ? `<link rel="preload" as="image" href="/images/${hero}" imagesrcset="${(hero === "monocha-winter-studio.jpg" ? [480,800,1067,1280] : [480,800,1067]).map(width=>`/images/responsive/${hero.slice(0,-4)}-${width}.webp ${width}w`).join(', ')}" imagesizes="100vw" fetchpriority="high">` : '';
+  const html = template.replace('<title>MONOCHA</title>', `<title>${escape(page.title)}</title>`).replace('<!--seo-->', meta + structuredData + preload).replace('<!--app-->', renderToString(<App path={page.path} />));
+  const directory = `dist${page.path}`;
+  await mkdir(directory, { recursive: true });
+  await writeFile(notFound ? 'dist/404.html' : `${directory}index.html`, html);
+}
+if (origin) await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(p => `<url><loc>${escape(origin + p.path)}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod><changefreq>${p.path === '/' || p.path === '/speisekarte/' ? 'weekly' : 'monthly'}</changefreq><priority>${p.path === '/' ? '1.0' : p.path === '/speisekarte/' ? '0.9' : p.path.startsWith('/impressum') || p.path.startsWith('/datenschutz') ? '0.2' : '0.7'}</priority></url>`).join('')}</urlset>`);
+await writeFile('dist/robots.txt', `User-agent: *\n${origin ? 'Allow: /' : 'Disallow: /'}\n${origin ? `Sitemap: ${origin}/sitemap.xml\n` : ''}`);
+const hostname = origin ? new URL(origin).hostname : undefined;
+const rules = ['# Apache / LiteSpeed (Hostinger shared hosting)', 'Options -Indexes -MultiViews', 'DirectoryIndex index.html', 'ErrorDocument 404 /404.html', '<IfModule mod_rewrite.c>', 'RewriteEngine On', 'RewriteRule (^|/)\\. - [F,L]', 'RewriteRule ^(?:src|scripts|analysis|node_modules)(?:/|$) - [F,L]', ...(origin ? [`RewriteCond %{HTTPS} !=on [OR]`, `RewriteCond %{HTTP_HOST} !^${hostname!.replace(/\./g,'\\.')}$ [NC]`, `RewriteRule ^ ${origin}%{REQUEST_URI} [R=301,L,NE]`] : []), 'RewriteRule ^blog/bowls-sushi-heidenheim/?$ /blog/sushi-heidenheim/ [R=301,L]', 'RewriteRule ^getraenke/?$ /bubble-tea/ [R=301,L]', 'RewriteRule ^bowls-sushi/?$ /sushi/ [R=301,L]', 'RewriteRule ^blog/was-ist-banh-mi/?$ /banh-mi/ [R=301,L]', 'RewriteCond %{THE_REQUEST} \\s/+(.*/)?index\\.html[\\s?] [NC]', 'RewriteRule ^(.*/)?index\\.html$ /$1 [R=301,L]', '</IfModule>', '<IfModule mod_headers.c>', 'Header always set X-Content-Type-Options "nosniff"', 'Header always set Referrer-Policy "strict-origin-when-cross-origin"', '<FilesMatch "\\.html$">', 'Header set Cache-Control "no-cache"', '</FilesMatch>', '<FilesMatch "\\.(?:webp|jpg|png|ico|woff2)$">', 'Header set Cache-Control "public, max-age=2592000"', '</FilesMatch>', '</IfModule>', '<IfModule mod_expires.c>', 'ExpiresActive On', 'ExpiresByType text/css "access plus 1 year"', 'ExpiresByType application/javascript "access plus 1 year"', '</IfModule>', '<IfModule mod_deflate.c>', 'AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml application/xml', '</IfModule>'];
+await writeFile('dist/.htaccess', rules.join('\n')+'\n');
+console.log(`Prerendered ${pages.length} pages + 404. ${origin ? 'Canonical, schema, sitemap and Hostinger rules generated.' : 'Preview is noindex; set SITE_URL before deployment.'}`);
+
+

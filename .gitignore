@@ -1,0 +1,17 @@
+node_modules/
+dist/
+public/images/responsive/
+.env
+.env.*
+!.env.example
+*.local
+
+# raw photo sources, backups, local logs (not part of the site build)
+artifacts/
+assets/
+analysis/
+JPG/
+jpg-*/
+banhmi_contact.jpg
+*.log
+.claude/
