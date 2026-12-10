@@ -1,18 +1,50 @@
-import ResponsiveImage from './ResponsiveImage';
 import React from 'react';
-import { blogPosts } from './blogData';
-
-export function BlogTeaser({ index = false }: { index?: boolean } = {}) {
-  return <section className="blog-teaser"><div className="blog-heading"><h2>Mehr als der erste Bissen</h2>{!index && <a className="text-link" href="/blog/">Alle Geschichten</a>}</div><div className="blog-list">{(index ? blogPosts : blogPosts.slice(0, 3)).map(post => <a href={`/blog/${post.slug}/`} key={post.slug}><ResponsiveImage src={`/images/${post.image}`} alt={post.alt} width="1067" height="1600" loading="lazy" /><div><h3>{post.title}</h3><p>{post.description}</p><span className="text-link">Weiterlesen</span></div></a>)}</div></section>;
-}
+import ResponsiveImage from './ResponsiveImage';
+import { blogPostsIn } from './blogData';
+import { PostCard } from './HomeExperience';
+import { Crumbs, PageHero } from './Layout';
+import { ArrowRight } from './icons';
+import { useLang, useLink } from './i18n';
+import { useUI } from './content/ui';
 
 export function BlogIndex() {
-  return <><section className="blog-intro"><h1>Geschichten für deinen Geschmack</h1><p>Was steckt hinter Bubble Tea, Matcha und Sushi? Wissen zum Mitnehmen, Ideen für deinen nächsten Besuch und ein Blick auf MONOCHA in Heidenheim</p></section><BlogTeaser index /><section className="local-source"><figure><ResponsiveImage src="/images/monocha-schloss-arkaden.jpg" alt="MONOCHA Ladenfront in den Schloss Arkaden, aufgenommen für den Beitrag des Einkaufscenters" width="1400" height="934" loading="lazy" /><figcaption>Foto: Schloss Arkaden Heidenheim · <a href="https://www.instagram.com/p/DKv-p5VoTsn/" target="_blank" rel="noreferrer">Originalbeitrag ansehen</a></figcaption></figure><div><h2>MONOCHA im Center</h2><p>Die Schloss Arkaden haben MONOCHA im Juni 2025 auf ihrem Instagram-Profil vorgestellt. Der Beitrag zeigt MONOCHA vor Ort und gibt dir einen ersten Eindruck von unserem Platz im Center.</p><a className="text-link" href="https://www.instagram.com/p/DKv-p5VoTsn/" target="_blank" rel="noreferrer">Zum Beitrag der Schloss Arkaden</a></div></section></>;
+  const t = useUI();
+  const b = t.blogUi;
+  const link = useLink();
+  return <>
+    <section className="page-head"><Crumbs items={[{ href: link('/'), label: t.home }, { label: t.blog }]} /><h1 className="t-hero">{b.h1}</h1><div className="rte"><p>{b.intro}</p></div></section>
+    <section className="section" style={{ paddingTop: 0 }} aria-label={b.allPosts}><ul className="journal-grid">{blogPostsIn(useLang()).map(post => <li key={post.slug}><PostCard post={post} /></li>)}</ul></section>
+    <section className="visit visit--inset" aria-labelledby="local-title">
+      <div><h2 id="local-title" className="t-title">{b.centerTitle}</h2><div className="rte" style={{ marginTop: 24, lineHeight: 1.6 }}><p>{b.centerText}</p></div><div className="actions" style={{ marginTop: 28 }}><a className="btn" href="https://www.instagram.com/p/DKv-p5VoTsn/" target="_blank" rel="noreferrer">{b.toPost}</a></div></div>
+      <figure className="feature-img" style={{ aspectRatio: '3 / 2' }}><ResponsiveImage src="/images/monocha-schloss-arkaden.jpg" alt={b.centerAlt} width={1400} height={934} loading="lazy" sizes="(max-width: 1024px) 100vw, 45vw" /><figcaption className="sr-only">{b.centerCredit}</figcaption></figure>
+    </section>
+  </>;
 }
 
 export function BlogArticle({ slug }: { slug: string }) {
-  const post = blogPosts.find(item => item.slug === slug)!;
-  const inlinePhoto = post.relatedHref.includes('sushi') ? {image:'IMG_1833.jpg',alt:'Sushi bei MONOCHA'} : post.relatedHref.includes('kaffee') ? {image:'winter-tiramisu-kaffee-lav.jpg',alt:'Tiramisu Kaffee bei MONOCHA'} : post.relatedHref.includes('matcha') ? {image:'fresh-erdbeer-lav.jpg',alt:'Erdbeer Matcha im MONOCHA Becher'} : {image:'counter-cheers-lav.jpg',alt:'Fruit Teas in MONOCHA Bechern'};
-  return <article className="blog-article"><nav className="breadcrumb" aria-label="Brotkrümelnavigation"><a href="/">Startseite</a><span>/</span><a href="/blog/">Blog</a></nav><header className="article-heading"><h1>{post.title}</h1><p>{post.description}</p><div className="article-byline">Von MONOCHA · {post.category}</div></header><figure className="article-cover"><ResponsiveImage src={`/images/${post.image}`} alt={post.alt} width="1067" height="1600" fetchPriority="high" /></figure><div className="article-layout"><nav className="article-toc" aria-label="In diesem Artikel"><p>In diesem Artikel</p>{post.sections.map((section, index) => <a href={`#abschnitt-${index + 1}`} key={section.heading}>{section.heading}</a>)}</nav><div className="article-prose">{post.sections.map((section, index) => <section id={`abschnitt-${index + 1}`} key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}{index===1 && <figure className="article-inline-photo"><ResponsiveImage src={`/images/${inlinePhoto.image}`} alt={inlinePhoto.alt} width={1067} height={1600} loading="lazy" sizes="(max-width: 900px) 90vw, 720px"/></figure>}</section>)}{post.sources?.length ? <aside className="article-sources"><h2>Quellen und weiterführende Informationen</h2>{post.sources.map(source => <a href={source.url} key={source.url} target="_blank" rel="noreferrer">{source.label}</a>)}</aside> : null}<a className="text-link" href={post.relatedHref}>{post.relatedLabel}</a></div></div><section className="article-related"><h2>Weiter entdecken</h2>{blogPosts.filter(item => item.slug !== slug).map(item => <a href={`/blog/${item.slug}/`} key={item.slug}>{item.title}</a>)}</section></article>;
+  const t = useUI();
+  const b = t.blogUi;
+  const link = useLink();
+  const posts = blogPostsIn(useLang());
+  const post = posts.find(item => item.slug === slug)!;
+  const inlinePhoto = post.relatedHref.includes('sushi') ? { image: 'IMG_1833.jpg', alt: b.inlineAlts.sushi } : post.relatedHref.includes('kaffee') ? { image: 'winter-tiramisu-kaffee-lav.jpg', alt: b.inlineAlts.kaffee } : post.relatedHref.includes('matcha') ? { image: 'fresh-erdbeer-lav.jpg', alt: b.inlineAlts.matcha } : { image: 'counter-cheers-lav.jpg', alt: b.inlineAlts.tea };
+  return <article>
+    <PageHero image={post.image} alt={post.alt} crumbs={[{ href: link('/'), label: t.home }, { href: link('/blog/'), label: t.blog }, { label: post.category }]}>
+      <p className="mono page-hero__meta">{b.by} · {post.category}</p>
+      <h1 className="t-title">{post.title}</h1>
+    </PageHero>
+    <div className="sheet sheet--overlap">
+      <div className="article-body">
+        <p className="article-lead">{post.description}</p>
+        <nav className="toc" aria-label={b.inThisArticle}><p className="mono">{b.inThisArticle}</p>{post.sections.map((section, index) => <a href={`#abschnitt-${index + 1}`} key={section.heading}>{section.heading}</a>)}</nav>
+        <div className="prose">{post.sections.map((section, index) => <section id={`abschnitt-${index + 1}`} key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}{index === 1 && <figure><ResponsiveImage src={`/images/${inlinePhoto.image}`} alt={inlinePhoto.alt} width={1067} height={1600} loading="lazy" sizes="(max-width: 900px) 92vw, 860px" /></figure>}</section>)}</div>
+        {post.sources?.length ? <aside className="sources"><h2 className="t-card">{b.sources}</h2>{post.sources.map(source => <a href={source.url} key={source.url} target="_blank" rel="noreferrer">{source.label}</a>)}</aside> : null}
+        <a className="btn" href={link(post.relatedHref)}>{post.relatedLabel}</a>
+      </div>
+      <section className="section section--lg" aria-labelledby="related-title" style={{ maxWidth: 1100, margin: '0 auto', boxSizing: 'content-box' }}>
+        <h2 id="related-title" className="t-title" style={{ marginBottom: 28 }}>{b.keepExploring}</h2>
+        <div className="related-list">{posts.filter(item => item.slug !== slug).map(item => <a href={link(`/blog/${item.slug}/`)} key={item.slug}>{item.title}<ArrowRight /></a>)}</div>
+      </section>
+    </div>
+  </article>;
 }
-

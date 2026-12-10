@@ -1,67 +1,214 @@
-import MenuPage from './MenuPage';
-import MapsCTA, { mapsDirectionsUrl } from './MapsCTA';
-import MotionDirector from './MotionDirector';
-import MatchaHero from './MatchaHero';
-import WinterCarousel from './WinterCarousel';
-import ResponsiveImage from './ResponsiveImage';
 import React, { useEffect, useRef, useState } from 'react';
-import HomeExperience, { Welcome, Signature, VisitMap, FreshShots } from './HomeExperience';
+import MenuPage from './MenuPage';
+import MapsCTA from './MapsCTA';
+import HomeVisit from './HomeVisit';
+import MotionDirector from './MotionDirector';
+import HomeExperience from './HomeExperience';
+import CategoryFAQ from './CategoryFAQ';
+import { localFaq } from './content/faq';
 import StoryFilm from './StoryFilm';
 import BrandLogo from './BrandLogo';
 import { BlogIndex, BlogArticle } from './Blog';
-import { blogPosts } from './blogData';
+import { blogPosts, blogPostsIn } from './blogData';
 import CategoryEditorial, { AboutEditorial, CategoryProducts } from './CategoryEditorial';
 import { Impressum, Datenschutz } from './Legal';
 import CookieBanner, { InstagramFloating, openCookieSettings } from './CookieBanner';
+import { categories, categoriesIn, instagramUrl, mapsDirectionsUrl } from './categories';
+import { PageHero, Photo } from './Layout';
+import { ArrowRight, Burger, Instagram, Pin } from './icons';
+import { LangContext, isGermanOnly, langNames, langs, localize, splitPath, useLang, useLink, type Lang } from './i18n';
+import { useUI } from './content/ui';
+import { pageMeta } from './content/pages';
+import { aboutText } from './content/editorial';
 
-export const pages = [
-  { path: '/', title: 'Bubble Tea, Matcha & Sushi in Heidenheim | MONOCHA', description: 'MONOCHA ist dein Bubble Tea Shop in den Schloss Arkaden Heidenheim: frischer Bubble Tea, Matcha Latte und Sushi. Milk Tea, Fruit Tea, Poke-Bowls, auch zum Mitnehmen.' },
-  { path: '/bubble-tea/', title: 'Bubble Tea in Heidenheim | MONOCHA Schloss Arkaden', description: 'Bubble Tea in Heidenheim: Milk Tea, Fruit Tea und Eistee mit Tapioka-Perlen, Jelly und Popping Boba. Frisch zubereitet bei MONOCHA in den Schloss Arkaden.' },
-  { path: '/matcha/', title: 'Matcha Latte & Matcha Drinks in Heidenheim | MONOCHA', description: 'Matcha in Heidenheim: Matcha Latte, Matcha Mango, Erdbeer, Brown Sugar und Matcha Bubble Tea bei MONOCHA in den Schloss Arkaden.' },
-  { path: '/sushi/', title: 'Sushi & Poke-Bowls in Heidenheim | MONOCHA', description: 'Sushi in Heidenheim: Maki, Inside-Out, Sushi-Boxen und Poke-Bowls bei MONOCHA in den Schloss Arkaden, perfekt zu Bubble Tea und Matcha.' },
-  { path: '/banh-mi/', title: 'Bánh Mì in Heidenheim | MONOCHA Schloss Arkaden', description: 'Bánh Mì bei MONOCHA in Heidenheim: vietnamesisches Baguette mit Chicken, Pork, Veggie oder Mix, frisch belegt in den Schloss Arkaden.' },
-  { path: '/kaffee/', title: 'Kaffee in Heidenheim: Eiskaffee & Vietnamesischer Kaffee | MONOCHA', description: 'Kaffee in Heidenheim bei MONOCHA in den Schloss Arkaden: Vietnamesischer Kaffee mit Kondensmilch, Eiskaffee, Caramel Kaffee Latte sowie Biscoff und Tiramisu Kaffee.' },
-  { path: '/ueber-monocha/', title: 'Über MONOCHA | Bubble Tea Shop in Heidenheim', description: 'Das Team hinter MONOCHA, dem Bubble Tea Shop in den Schloss Arkaden Heidenheim: Bubble Tea, Matcha und Sushi, jeden Tag frisch.' },
-];
-pages.push({path:'/blog/', title:'MONOCHA Blog | Bubble Tea, Matcha & Sushi', description:'Wissen zu Bubble Tea, Matcha und Sushi. Originale Beiträge von MONOCHA und Ideen für deinen Besuch in Heidenheim.'}, ...blogPosts.map(post => ({path:`/blog/${post.slug}/`,title:`${post.title} | MONOCHA`,description:post.description})));
-pages.push({path:'/speisekarte/',title:'Speisekarte: Bubble Tea, Matcha & Sushi | MONOCHA Heidenheim',description:'Die MONOCHA Speisekarte mit Preisen: Bubble Tea, Milk Tea, Fruit Tea, Matcha, Sushi, Poke-Bowls, Bingsu und Bánh Mì in Heidenheim.'});
-pages.push({path:'/impressum/',title:'Impressum | MONOCHA Heidenheim',description:'Impressum und Anbieterkennzeichnung von MONOCHA in den Schloss Arkaden Heidenheim.'},{path:'/datenschutz/',title:'Datenschutzerklärung | MONOCHA Heidenheim',description:'Datenschutzerklärung von MONOCHA: welche Daten beim Besuch der Website verarbeitet werden und welche Rechte du hast.'});
-const categories = [
-  { href: '/bubble-tea/', title: 'Bubble Tea', image: 'category-bubble-tea-lav.jpg', pos: 'center 60%', alt: 'Brown Sugar, Taro und Mango Bubble Tea', text: 'Milk Tea, Fruit Tea, Perlen und Boba.' },
-  { href: '/matcha/', title: 'Matcha', image: 'matcha-lav.jpg', pos: 'center 62%', alt: 'Matcha-Getränk im Glas', text: 'Frisch aufgeschlagen, grün geschichtet.' },
-  { href: '/sushi/', title: 'Sushi & Bowls', image: 'sushi-lav.jpg', pos: 'center 60%', alt: 'Sushi, Poke-Bowls und MONOCHA Becher auf einem Tisch', text: 'Maki, Inside-Out und Poke-Bowls.' },
-  { href: '/banh-mi/', title: 'Bánh Mì', image: 'banhmi-lav.jpg', pos: 'center 28%', alt: 'Belegtes Bánh-Mì-Baguette', text: 'Chicken, Pork, Veggie oder Mix.' },
-  { href: '/kaffee/', title: 'Kaffee', image: 'category-kaffee-lav.jpg', pos: 'center 60%', alt: 'Tiramisu Kaffee mit Kakao und Löffelbiskuit', text: 'Vietnamesischer Kaffee und Eiskaffee.' },
-];
-function Photo({ image, alt, className = '', eager = false, pos }: { image: string; alt: string; className?: string; eager?: boolean; pos?: string }) { return <ResponsiveImage style={pos ? { objectPosition: pos } : undefined} src={`/images/${image}`} alt={alt} width="1067" height="1600" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} className={`h-full w-full object-cover ${className}`} />; }
-function Wave() { return <svg className="wave" viewBox="0 0 1440 280" fill="none" aria-hidden="true" preserveAspectRatio="none"><path d="M-80 194C160 18 255 278 493 150S765 53 931 138s354 28 589-100" stroke="currentColor" strokeWidth="9" /></svg>; }
-function Header({ path }: { path: string }) {
+export type Page = { path: string; base: string; lang: Lang; title: string; description: string };
+/** Every prerendered page: German at the root, English under /en/, Vietnamese under /vi/.
+ *  Impressum and Datenschutz exist in German only. */
+export const pages: Page[] = langs.flatMap(lang => {
+  const meta = pageMeta[lang];
+  const fixed = Object.keys(meta).map(base => ({ base, ...meta[base] }));
+  const posts = blogPostsIn(lang).map(post => ({ base: `/blog/${post.slug}/`, title: post.metaTitle ?? `${post.title} | MONOCHA`, description: post.description }));
+  // Order: home, categories, about, blog, posts, menu, legal (as before).
+  const ordered = [...fixed.filter(page => page.base !== '/speisekarte/' && !isGermanOnly(page.base)), ...posts, ...fixed.filter(page => page.base === '/speisekarte/' || isGermanOnly(page.base))];
+  return ordered.map(page => ({ ...page, lang, path: localize(lang, page.base) }));
+});
+
+function useNavItems() {
+  const t = useUI();
+  return [...categoriesIn(useLang()).map(c => ({ href: c.href, label: c.title })), { href: '/ueber-monocha/', label: t.about }, { href: '/blog/', label: t.blog }];
+}
+/** `base` is the current page without its language prefix; nav hrefs are base paths too. */
+const isCurrent = (base: string, href: string) => href === '/blog/' ? base.startsWith('/blog/') : base === href;
+
+/** DE · EN · VI: links to the same page in each language. A German-only page (Impressum,
+ *  Datenschutz) offers the other languages' home pages instead. */
+function LangSwitch({ base, className }: { base: string; className: string }) {
+  const current = useLang();
+  const t = useUI();
+  return <nav className={className} aria-label={t.language}>{langs.map(lang => {
+    const target = isGermanOnly(base) && lang !== 'de' ? localize(lang, '/') : localize(lang, base);
+    return <a key={lang} href={target} hrefLang={lang} lang={lang} aria-current={lang === current ? 'true' : undefined}><span aria-hidden="true">{lang.toUpperCase()}</span><span className="sr-only">{langNames[lang]}</span></a>;
+  })}</nav>;
+}
+/** Transparent with white text over a page's photo hero (`overHero`), cream once scrolled;
+ *  solid cream on every other page. */
+function Header({ base, overHero }: { base: string; overHero: boolean }) {
   const [open, setOpen] = useState(false);
+  const t = useUI();
+  const link = useLink();
+  const navItems = useNavItems();
   const toggle = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
     const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { setOpen(false); toggle.current?.focus(); } };
     document.addEventListener('keydown', escape);
-    return () => document.removeEventListener('keydown', escape);
+    document.documentElement.classList.add('menu-open');
+    panel.current?.querySelector('a')?.focus();
+    return () => { document.removeEventListener('keydown', escape); document.documentElement.classList.remove('menu-open'); };
   }, [open]);
-  return <><div className="announcement" aria-label="Willkommen bei MONOCHA in Heidenheim"><div className="announcement-track">{[0,1,2,3].map(i=><div className="announcement-group" key={i} aria-hidden={i>0}><a href="/bubble-tea/">BUBBLE TEA · MATCHA · SUSHI</a><a href="/speisekarte/#winter">GOLDEN WINTER · UNSERE WINTERDRINKS</a><a href="/speisekarte/">SPEISEKARTE ENTDECKEN</a></div>)}</div></div><header className="site-header"><a className="wordmark" href="/" aria-label="MONOCHA Startseite"><BrandLogo /></a><button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="navigation" aria-label={open ? 'Menü schließen' : 'Menü öffnen'} onClick={() => setOpen(!open)}><svg className={open ? "menu-icon is-open" : "menu-icon"} aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M4 11h14M11 4v14" stroke="currentColor" strokeWidth="1.5" /></svg></button><nav id="navigation" aria-label="Hauptnavigation" className={open ? 'navigation is-open' : 'navigation'}>{categories.map(c => <a key={c.href} href={c.href} aria-current={path === c.href ? 'page' : undefined}>{c.title}</a>)}<a href="/ueber-monocha/" aria-current={path === '/ueber-monocha/' ? 'page' : undefined}>Über uns</a><a href="/blog/" aria-current={path.startsWith('/blog/') ? 'page' : undefined}>Blog</a><a className="menu-pdf-link" href="/speisekarte/">Speisekarte</a></nav><div className="header-actions"><a className="header-visit" href={mapsDirectionsUrl} target="_blank" rel="noopener noreferrer" aria-label="MONOCHA auf Google Maps"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" strokeWidth="2"/></svg></a></div></header></>;
+  return <>
+    <header className={overHero ? 'site-header site-header--over' : 'site-header'}>
+      <div className="header-bar">
+        <a className="header-logo" href={link('/')} aria-label={t.homeLabel}><BrandLogo /></a>
+        <nav className="nav" aria-label={t.mainNav}>{navItems.map(item => <a key={item.href} href={link(item.href)} aria-current={isCurrent(base, item.href) ? 'page' : undefined}>{item.label}</a>)}</nav>
+        <div className="header-actions">
+          <a className="header-chip" href={mapsDirectionsUrl} target="_blank" rel="noopener noreferrer"><Pin /><span>Schloss Arkaden<span className="sr-only">{t.onMaps}</span></span></a>
+          <a className="header-cta" href={link('/speisekarte/')} aria-current={base === '/speisekarte/' ? 'page' : undefined}>{t.menuCard}</a>
+          <LangSwitch base={base} className="lang-switch" />
+          <a className="header-icon header-icon--ig" href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={t.instagramLabel}><Instagram /></a>
+          <button ref={toggle} type="button" className="header-icon menu-toggle" aria-expanded={open} aria-controls="drawer" aria-label={open ? t.closeMenu : t.openMenu} onClick={() => setOpen(!open)}><Burger open={open} /></button>
+        </div>
+      </div>
+    </header>
+    <div id="drawer" className={open ? 'drawer is-open' : 'drawer'} inert={!open}>
+      <div className="drawer__backdrop" onClick={() => setOpen(false)} />
+      <div className="drawer__panel" ref={panel} role="dialog" aria-modal="true" aria-label={t.menuDialog}>
+        <nav className="drawer__nav" aria-label={t.mobileNav}>{[...navItems, { href: '/speisekarte/', label: t.menuCard }].map(item => <a key={item.href} href={link(item.href)} aria-current={isCurrent(base, item.href) ? 'page' : undefined} onClick={() => setOpen(false)}>{item.label}<ArrowRight /></a>)}</nav>
+        <div className="drawer__lang"><span className="mono">{t.language}</span><LangSwitch base={base} className="lang-switch lang-switch--drawer" /></div>
+        <div className="drawer__foot"><a className="btn" href={mapsDirectionsUrl} target="_blank" rel="noopener noreferrer">{t.route}</a><a className="btn btn--line" href={instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a></div>
+      </div>
+    </div>
+  </>;
 }
-function Footer() { return <footer className="site-footer footer-v2"><div className="footer-top"><a className="wordmark" href="/" aria-label="MONOCHA Startseite"><BrandLogo stacked /></a><nav className="footer-legal" aria-label="Rechtliches"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><button type="button" onClick={openCookieSettings}>Cookie-Einstellungen</button></nav><VisitMap /></div><div className="footer-bottom"><span>© {new Date().getFullYear()} MONOCHA</span><span className="footer-credit">Made by <a href="https://tuttylab.vn" target="_blank" rel="noopener">TUTTYLAB</a></span></div></footer>; }
-function Home() { return <>
-  <MatchaHero /><div className="home-sheet"><Signature /><FreshShots /><Welcome />
-  <div className="collection-heading"><h2>DIE KARTE IN DREI KAPITELN</h2><a className="text-link" href="/speisekarte/">Alle Preise</a></div><section id="entdecken" aria-label="MONOCHA entdecken" className="category-grid">{[categories[0], categories[4], categories[2]].map(c => <a className="category" href={c.href} key={c.href}><div className="category-photo"><Photo image={c.image} alt={c.alt} pos={c.pos} /></div><div className="category-label"><h2>{c.title}</h2></div></a>)}</section>
-  <HomeExperience before={<WinterCarousel />} /></div></>; }
-function CategoryPage({ index }: { index: number }) {
-  const c = categories[index];
-  const details = [
-    { title: 'Bubble Tea in Heidenheim', body: 'Milk Tea mit Brown Sugar oder Taro, fruchtiger Eistee mit Popping Boba: Bei MONOCHA in den Schloss Arkaden wird jeder Bubble Tea frisch hinter der Theke gemischt, mit selbst gekochten Tapioka-Perlen.', second: 'tea-preparation.jpg', secondAlt: 'Ein Bubble Tea wird hinter der MONOCHA Theke zubereitet', heading: 'Frisch gemischt, Becher für Becher', copy: 'Tee, Milch oder Frucht, Eis und dein Topping: In wenigen Handgriffen entsteht dein Bubble Tea. Zum Hiertrinken oder zum Mitnehmen durch die Schloss Arkaden.' },
-    { title: 'Matcha in Heidenheim', body: 'Matcha Latte, Matcha Mango, Erdbeer oder Brown Sugar: Unser Matcha wird frisch aufgeschlagen und in grünen Schichten serviert, auch als Matcha Bubble Tea mit Perlen.', second: 'tea-pour.jpg', secondAlt: 'Matcha wird mit dem Besen aufgeschlagen', heading: 'Der Moment, bevor es grün wird', copy: 'Erst Milch und Frucht, dann der aufgeschlagene Matcha: So entstehen die Schichten, die du von unseren Bechern kennst.' },
-    { title: 'Sushi & Poke-Bowls in Heidenheim', body: 'Maki, Inside-Out, Sushi-Boxen und Poke-Bowls mit Lachs, Garnele oder Gemüse: das passende Essen zu deinem Bubble Tea, frisch bei MONOCHA in den Schloss Arkaden.', second: 'IMG_1829.jpg', secondAlt: 'Sushi bei MONOCHA', heading: 'Alles auf einem Tisch', copy: 'Bowls, Maki, Inside-Out und dazu ein Bubble Tea: Kleine Rollen, die sich nach und nach genießen lassen, allein oder gemeinsam.' },
-    { title: 'Bánh Mì in Heidenheim', body: 'Knuspriges Baguette, hausgemachte Pate, frische Kräuter und Gemüse: Unser Bánh Mì gibt es als Chicken, Pork, Veggie mit Tofu oder Mix, frisch belegt bei MONOCHA in den Schloss Arkaden.', second: 'banh-mi-filling.jpg', secondAlt: 'Ein Bánh Mì wird belegt', heading: 'Frisch belegt', copy: 'Baguette auf, Füllung rein: Jedes Bánh Mì wird hinter der Theke belegt.' },
-    { title: 'Kaffee in Heidenheim', body: 'Vietnamesischer Kaffee mit gesüßter Kondensmilch, Eiskaffee mit Milch und Caramel Kaffee Latte, im Winter auch Biscoff und Tiramisu Kaffee: frisch zubereitet bei MONOCHA in den Schloss Arkaden.', second: 'kaffee-pour-lav.jpg', secondAlt: 'Kaffee wird über Milch gegossen', heading: 'Frisch eingegossen', copy: 'Kaffee über Milch und Eis: So entstehen die Schichten in unseren Eiskaffees.' },
-  ][index];
-  return <><div className="breadcrumb"><a href="/">Startseite</a><span aria-hidden="true">/</span><span>{c.title}</span></div><section className="detail-hero"><div className="detail-copy"><p>Entdecke MONOCHA</p><h1>{details.title}</h1><p className="body-copy">{details.body}</p><a className="text-link" href="#sorten">Sorten & Preise</a></div><div className="detail-image"><Photo image={c.image} alt={c.alt} eager /></div></section><CategoryProducts index={index} /><CategoryEditorial index={index} /><section className="more"><h2>Und sonst?</h2><div className="more-grid">{categories.filter((_, i) => i !== index).map(item => <a href={item.href} key={item.href}><div className="more-image"><Photo image={item.image} alt={item.alt} /></div><span>{item.title}</span></a>)}</div></section></>;
-}
-function About() { return <><section className="about-intro"><p>Über MONOCHA</p><h1>Bubble Tea, Matcha<br />& Sushi</h1><p className="about-description">Bubble Tea, Matcha und Sushi in den Schloss Arkaden Heidenheim. Für deine Pause zwischendurch.</p><div className="about-hero-photo"><Photo image="table-mix-lav.jpg" alt="Ein gedeckter Tisch mit MONOCHA Gerichten" eager /></div></section><section className="statement"><Wave /><h2>Zum Entdecken<br />Zum Wiederkommen</h2><p>Unsere Welt, in Bildern erzählt.<br />Schön, dass du da bist.</p></section><section className="about-team" aria-labelledby="about-team-title"><figure><StoryFilm name="team-owner" label="Der Chef von MONOCHA hinter der Theke" /></figure><div><p className="about-team-kicker">Das Team</p><h2 id="about-team-title">Die Menschen<br/>hinter MONOCHA</h2><p>Hinter MONOCHA steht ein junges Team rund um den Chef, der selbst jeden Tag an der Theke steht: Er kocht die Tapioka-Perlen, rührt Matcha an und mischt Bubble Tea, so wie im Film.</p><p>Wer bei MONOCHA anfängt, lernt jeden Drink von Grund auf, von der ersten Perle bis zum fertigen Becher. Du hast eine Frage zu Zutaten oder möchtest wissen, was wir heute empfehlen? Sprich uns einfach an.</p><a className="footer-ig-button" href="https://www.instagram.com/monocha.heidenheim/" target="_blank" rel="noopener noreferrer">Mehr vom Team auf Instagram</a></div></section><section className="craft"><div className="section-heading"><h2>Das ist MONOCHA</h2></div><div className="about-links">{categories.map(c => <a href={c.href} key={c.href}><h3>{c.title}</h3><p>{c.text}</p></a>)}</div></section><AboutEditorial /></>; }
-export default function App({ path }: { path: string }) { const index = categories.findIndex(c => c.href === path); const found = pages.some(p => p.path === path); return <><a className="skip-link" href="#main">Zum Inhalt</a><div id="top" /><MotionDirector /><Header path={path} /><main id="main">{path === '/' ? <Home /> : path === '/speisekarte/' ? <MenuPage /> : index >= 0 ? <CategoryPage index={index} /> : path === '/ueber-monocha/' ? <About /> : path === '/impressum/' ? <Impressum /> : path === '/datenschutz/' ? <Datenschutz /> : path === '/blog/' ? <BlogIndex /> : blogPosts.some(post => path === `/blog/${post.slug}/`) ? <BlogArticle slug={path.split('/')[2]} /> : <section className="not-found"><h1>Hier geht’s nicht weiter</h1><p>Diese Seite gibt es nicht.</p><a className="text-link" href="/">Zur Startseite </a></section>}</main><Footer /><MapsCTA floating /><InstagramFloating /><CookieBanner />{!found && null}</>; }
 
+function Footer({ home = false }: { home?: boolean }) {
+  const t = useUI();
+  const link = useLink();
+  const faq = localFaq[useLang()];
+  return <footer className="site-footer">
+    <section className="footer-faq qa" aria-labelledby="faq-title">
+      <div>
+        <h2 id="faq-title" className="t-title-md">{faq.title}</h2>
+        <p className="footer-faq__intro">{faq.intro}</p>
+        <div className="actions"><MapsCTA /><a className="btn btn--line" href={link('/speisekarte/')}>{t.menuCard}</a></div>
+      </div>
+      <div className="faq-box"><CategoryFAQ items={faq.items} /></div>
+    </section>
+    {home && <HomeVisit />}
+    <div className="footer-main">
+      <div className="footer-brand">
+        <a className="footer-logo" href={link('/')} aria-label={t.homeLabel}><BrandLogo /></a>
+        <h2 className="t-card">{t.stayInTouch}</h2>
+        <a className="footer-cta" href={instagramUrl} target="_blank" rel="noopener noreferrer"><span>{t.follow}</span><span><ArrowRight /></span></a>
+        <p>Schloss Arkaden, Karlstraße 12, 89518 Heidenheim an der Brenz<br />{t.hours}</p>
+        <div className="footer-social"><a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram /></a><a href={mapsDirectionsUrl} target="_blank" rel="noopener noreferrer" aria-label="Google Maps"><Pin /></a></div>
+      </div>
+      <div className="footer-cols">
+        <nav className="footer-col" aria-label={t.footerMenu}><h2 className="t-card">{t.footerMenu}</h2><ul>{categoriesIn(useLang()).map(c => <li key={c.href}><a href={link(c.href)}>{c.title}</a></li>)}<li><a href={link('/speisekarte/')}>{t.menuCard}</a></li></ul></nav>
+        <nav className="footer-col" aria-label={t.aboutNav}><h2 className="t-card">{t.about}</h2><ul><li><a href={link('/ueber-monocha/')}>{t.ourStory}</a></li><li><a href={link('/blog/')}>{t.blog}</a></li><li><a href={instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href={mapsDirectionsUrl} target="_blank" rel="noopener noreferrer">{t.route}</a></li></ul></nav>
+        <nav className="footer-col" aria-label={t.legalNav}><h2 className="t-card">{t.infos}</h2><ul><li><a href="/impressum/" hrefLang="de">{t.imprint}</a></li><li><a href="/datenschutz/" hrefLang="de">{t.privacy}</a></li><li><button type="button" onClick={openCookieSettings}>{t.cookieSettings}</button></li></ul></nav>
+      </div>
+    </div>
+    <div className="footer-bottom"><span>© {new Date().getFullYear()} MONOCHA</span><span>Made by <a href="https://tuttylab.vn" target="_blank" rel="noopener">TUTTYLAB</a></span></div>
+  </footer>;
+}
+
+function CategoryPage({ index }: { index: number }) {
+  const t = useUI();
+  const link = useLink();
+  const all = categoriesIn(useLang());
+  const c = all[index];
+  return <>
+    <PageHero image={c.hero} alt={c.alt} crumbs={[{ href: link('/'), label: t.home }, { label: c.title }]}>
+      <h1 className="t-hero">{c.h1}</h1>
+      <div className="rte"><p>{c.body}</p></div>
+      <div className="actions"><a className="btn" href="#sorten">{t.varieties}</a></div>
+    </PageHero>
+    <div className="sheet sheet--overlap">
+      <CategoryProducts index={index} />
+      <CategoryEditorial index={index} />
+      <section className="section" aria-labelledby="more-title">
+        <div className="sec-head"><h2 id="more-title" className="t-title">{t.more}</h2><a className="btn btn--line" href={link('/speisekarte/')}>{t.menuCard}</a></div>
+        <div className="more-grid">{all.filter((_, i) => i !== index).map(item => <a className="cat-card" href={link(item.href)} key={item.href}><Photo image={item.image} alt={item.alt} sizes="(max-width: 760px) 100vw, 25vw" /><h3 className="label">{item.title}</h3></a>)}</div>
+      </section>
+    </div>
+  </>;
+}
+
+function About() {
+  const t = useUI();
+  const link = useLink();
+  const lang = useLang();
+  const a = aboutText[lang];
+  return <>
+    <PageHero image="page-about.jpg" alt={a.heroAlt} crumbs={[{ href: link('/'), label: t.home }, { label: t.about }]}>
+      <h1 className="t-hero">{a.h1}</h1>
+      <div className="rte"><p>{a.heroText}</p></div>
+    </PageHero>
+    <div className="sheet sheet--overlap">
+      <section className="section section--lg split" aria-labelledby="about-team-title">
+        <figure className="film"><StoryFilm name="team-owner" label={a.teamFilm} /></figure>
+        <div className="split__copy">
+          <h2 id="about-team-title" className="t-title">{a.teamTitle}</h2>
+          <div className="rte">{a.teamText.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+          <a className="btn" href={instagramUrl} target="_blank" rel="noopener noreferrer">{a.teamCta}</a>
+        </div>
+      </section>
+      <section className="section" aria-labelledby="about-categories-title">
+        <div className="sec-head"><h2 id="about-categories-title" className="t-title">{a.categoriesTitle}</h2></div>
+        <div className="link-cards">{categoriesIn(lang).map(c => <a className="outline-card" href={link(c.href)} key={c.href}><h3 className="t-card">{c.title}</h3><p>{c.text}</p><ArrowRight /></a>)}</div>
+      </section>
+      <AboutEditorial />
+    </div>
+  </>;
+}
+
+function NotFound() {
+  const t = useUI();
+  const link = useLink();
+  return <section className="not-found"><h1 className="t-hero">{t.notFoundTitle}</h1><p>{t.notFoundText}</p><div className="actions"><a className="btn" href={link('/')}>{t.toHome}</a><a className="btn btn--line" href={link('/speisekarte/')}>{t.menuCard}</a></div></section>;
+}
+
+export default function App({ path }: { path: string }) {
+  const { lang, base } = splitPath(path);
+  // Impressum and Datenschutz have no /en/ or /vi/ version: those addresses show "not found".
+  const known = !(lang !== 'de' && isGermanOnly(base));
+  const index = known ? categories.findIndex(c => c.href === base) : -1;
+  const post = blogPosts.find(item => base === `/blog/${item.slug}/`);
+  const heroPage = base === '/' || index >= 0 || base === '/ueber-monocha/' || Boolean(post);
+  const content = !known ? <NotFound />
+    : base === '/' ? <HomeExperience />
+    : base === '/speisekarte/' ? <MenuPage />
+    : index >= 0 ? <CategoryPage index={index} />
+    : base === '/ueber-monocha/' ? <About />
+    : base === '/impressum/' ? <Impressum />
+    : base === '/datenschutz/' ? <Datenschutz />
+    : base === '/blog/' ? <BlogIndex />
+    : post ? <BlogArticle slug={post.slug} />
+    : <NotFound />;
+  return <LangContext.Provider value={lang}>
+    <SkipLink />
+    <MotionDirector />
+    <Header base={base} overHero={heroPage} />
+    <main id="main" className={heroPage ? 'page-main page-main--hero' : 'page-main'}>{content}</main>
+    <Footer home={base === '/'} />
+    <MapsCTA floating />
+    <InstagramFloating />
+    <CookieBanner />
+  </LangContext.Provider>;
+}
+
+function SkipLink() {
+  return <a className="skip-link" href="#main">{useUI().skip}</a>;
+}

@@ -1,11 +1,10 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { imageWidths } from './imageWidths';
 
-/** Original src remains available; modern browsers select responsive WebP sources. */
+/** <img> with a WebP srcset for photos in /images/*.jpg and /images/home/<section>/*.(jpg|png). */
 export default function ResponsiveImage({ src, sizes, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) {
-  const optimized = typeof src === 'string' && /^\/images\/[^/]+\.jpg$/.test(src);
-  const widths = src === "/images/monocha-winter-studio.jpg" ? [480, 800, 1067, 1280] : [480, 800, 1067];
-  return <img {...props} src={src} srcSet={optimized ? widths.map(width => `${src.replace('/images/', '/images/responsive/').replace('.jpg', '')}-${width}.webp ${width}w`).join(', ') : undefined} sizes={optimized ? sizes ?? '(max-width: 760px) 100vw, 60vw' : sizes} />;
+  const match = typeof src === 'string' ? /^\/images\/([^/]+\.jpg|home\/[^/]+\/[^/]+\.(?:jpg|png))$/.exec(src) : null;
+  const file = match?.[1] ?? '';
+  const srcSet = match ? imageWidths(file).map(width => `/images/responsive/${file.replace(/\.(jpg|png)$/, '')}-${width}.webp ${width}w`).join(', ') : undefined;
+  return <img decoding="async" {...props} src={src} srcSet={srcSet} sizes={match ? sizes ?? '(max-width: 760px) 100vw, 50vw' : sizes} />;
 }
-export const MotionResponsiveImage = motion.create(ResponsiveImage);
-

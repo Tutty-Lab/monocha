@@ -3,6 +3,10 @@ import ResponsiveImage from './ResponsiveImage';
 import MapsCTA from './MapsCTA';
 import React, { useState } from 'react';
 import { menuGroups, menuImages } from './MenuPage';
+import { formatPrice, langs, localize, useLang, useLink, type Lang } from './i18n';
+import { useUI } from './content/ui';
+import { aboutText, editorial } from './content/editorial';
+import { groupText, itemName } from './content/menu';
 
 
 type EditorialPhoto = { image: string; alt: string; caption: string };
@@ -131,6 +135,13 @@ const stories: Editorial[] = [
   },
 ];
 
+/** A category's story in a language: the German photos with that language's alt text and captions. */
+function storyIn(lang: Lang, index: number): Editorial | undefined {
+  const story = stories[index];
+  const text = editorial[lang]?.stories[index];
+  if (!story || !text) return story;
+  return { ...text, photos: story.photos.map((photo, i) => ({ ...photo, ...text.photos[i] })), feature: { ...text.feature, photo: { ...story.feature.photo, ...text.feature.photo } } };
+}
 
 type Product = { name: string; price: string; description?: string; group: string; anchor: string };
 const productSets: { title: string; intro: string; pick: (all: Product[]) => Product[] }[] = [
@@ -142,30 +153,31 @@ const productSets: { title: string; intro: string; pick: (all: Product[]) => Pro
 ];
 const allProducts: Product[] = menuGroups.flatMap(g => g.items.map(i => ({ ...i, group: g.title, anchor: g.id })));
 export function CategoryProducts({ index }: { index: number }) {
-  const [expanded,setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const lang = useLang();
+  const t = useUI().category;
+  const link = useLink();
   const set = productSets[index];
   if (!set) return null;
-  const items = set.pick(allProducts);
+  const text = editorial[lang]?.products[index] ?? set;
+  const items = set.pick(allProducts).map(item => ({ ...item, label: itemName(lang, item.name), badge: groupText(lang, { id: item.anchor, title: item.group }).title.split(' · ')[0], price: formatPrice(lang, item.price) }));
   const textOnly = items.some(i => !menuImages[i.name]);
-  return <section className="category-products" id="sorten" aria-labelledby="sorten-title">
-    <header className="category-products-heading"><h2 id="sorten-title">{set.title}</h2><p>{set.intro}</p></header>
-    <ul className={`category-products-grid${textOnly ? ' has-text-cards' : ''}${expanded ? ' is-expanded' : ''}`}>
-      {items.map(item => <li key={item.group + item.name} className={textOnly ? 'is-text' : ''}>
-        {!textOnly && menuImages[item.name] && <ResponsiveImage src={`/images/${menuImages[item.name]}`} alt={item.name} loading="lazy" width={1280} height={720} sizes="(max-width: 760px) 50vw, 25vw" />}
-        <span className="category-products-group">{item.group.split(' · ')[0]}</span>
-        <h3>{item.name}</h3>
-        {item.description && <p>{item.description}</p>}
-        <span className="category-products-price">{item.price}</span>
+  const collapsible = items.length > 9;
+  return <section className="section section--lg" id="sorten" aria-labelledby="sorten-title">
+    <div className="sec-head"><div className="sec-head__text"><h2 id="sorten-title" className="t-title">{text.title}</h2><p>{text.intro}</p></div><a className="btn btn--line" href={link(`/speisekarte/#${items[0]?.anchor ?? ''}`)}>{t.fullMenu}</a></div>
+    <ul className={`product-grid${textOnly ? ' product-grid--text' : ''}${collapsible && !expanded ? ' is-collapsed' : ''}`}>
+      {items.map(item => <li key={item.group + item.name}>{textOnly
+        ? <div className="product product--text"><span className="mono">{item.badge}</span><h3 className="t-card">{item.label}</h3>{item.description && <p>{item.description}</p>}<span className="product__price">{item.price}</span></div>
+        : <div className="product"><div className="product__media">{menuImages[item.name] ? <ResponsiveImage src={`/images/${menuImages[item.name]}`} alt={item.label} loading="lazy" width={1280} height={720} sizes="(max-width: 1024px) 50vw, 33vw" /> : <span className="product__placeholder" aria-hidden="true">MONOCHA</span>}<span className="product__badge">{item.badge}</span></div><div className="product__body"><h3 className="t-card">{item.label}</h3><span className="product__price">{item.price}</span></div></div>}
       </li>)}
     </ul>
-    <button className="text-link products-expand" type="button" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded ? 'Weniger anzeigen' : 'Weitere Produkte'}</button>
-    <a className="text-link" href={`/speisekarte/#${items[0]?.anchor ?? ''}`}>Zur ganzen Speisekarte</a>
+    {collapsible && <div className="grid-actions"><button className="btn btn--line" type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? t.showLess : t.showAll(items.length)}</button></div>}
   </section>;
 }
 
 const faqPaths = ['/bubble-tea/', '/matcha/', '/sushi/', '/banh-mi/', '/kaffee/'];
-/** FAQ per category page, used for FAQPage structured data. */
-export const categoryFaqs: Record<string, { question: string; answer: string }[]> = Object.fromEntries(faqPaths.map((path, i) => [path, stories[i]?.questions ?? []]));
+/** FAQ per category page in every language, keyed by the page's address; used for FAQPage structured data. */
+export const categoryFaqs: Record<string, { question: string; answer: string }[]> = Object.fromEntries(langs.flatMap(lang => faqPaths.map((path, i) => [localize(lang, path), storyIn(lang, i)?.questions ?? []])));
 const relatedPosts: ({ slug: string; label: string } | null)[] = [
   { slug: 'bubble-tea-heidenheim', label: 'Bubble Tea in Heidenheim: Sorten, Toppings und Preise' },
   { slug: 'matcha-heidenheim', label: 'Matcha in Heidenheim: welche Sorte passt zu dir?' },
@@ -175,26 +187,52 @@ const relatedPosts: ({ slug: string; label: string } | null)[] = [
 ];
 
 function ImageFigure({ photo, className = '' }: { photo: EditorialPhoto; className?: string }) {
-  return <figure className={className}><ResponsiveImage src={`/images/${photo.image}`} alt={photo.alt} width="1067" height="1600" loading="lazy" /></figure>;
+  return <figure className={className}><ResponsiveImage src={`/images/${photo.image}`} alt={photo.alt} width="1067" height="1600" loading="lazy" sizes="(max-width: 1024px) 100vw, 50vw" /></figure>;
 }
 
 export default function CategoryEditorial({ index }: { index: number }) {
-  const story = stories[index];
+  const lang = useLang();
+  const t = useUI().category;
+  const link = useLink();
+  const story = storyIn(lang, index);
   if (!story) return null;
-  return <div className={`category-editorial editorial-theme-${index}`}>
-    
-    <section className="editorial-gallery-section"><div className="editorial-gallery-heading"><h2>{story.galleryHeading}</h2><p>{story.galleryCopy}</p></div><div className="editorial-photo-sequence">{story.photos.map((photo, i) => <ImageFigure key={photo.image} photo={photo} className={`editorial-sequence-photo photo-position-${i}`} />)}</div></section>
-    <section className="editorial-feature"><ImageFigure photo={story.feature.photo} /><div className="editorial-feature-copy"><h2>{story.feature.heading}</h2>{story.feature.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}{index === 1 && <a className="text-link" href="/bubble-tea/">Bubble Tea entdecken</a>}</div></section>
-    <section className="editorial-questions"><div><h2>Gut zu wissen</h2>{relatedPosts[index] ? <a className="editorial-blog-link" href={`/blog/${relatedPosts[index]!.slug}/`}>Mehr im Blog: {relatedPosts[index]!.label}</a> : <a className="editorial-blog-link" href="/speisekarte/#banh-mi">Bánh Mì: Varianten und Preise</a>}</div><CategoryFAQ items={story.questions}/></section>
-  </div>;
+  const related = relatedPosts[index];
+  const relatedLabel = editorial[lang]?.related[index] ?? related?.label;
+  return <>
+    <section className="section" aria-labelledby="gallery-title">
+      <div className="sec-head"><div className="sec-head__text"><h2 id="gallery-title" className="t-title">{story.galleryHeading}</h2><p>{story.galleryCopy}</p></div></div>
+      <ul className="gallery-3">{story.photos.map(photo => <li key={photo.image} className="story-card"><ResponsiveImage src={`/images/${photo.image}`} alt={photo.alt} width="1067" height="1600" loading="lazy" sizes="(max-width: 760px) 80vw, 33vw" /><div className="story-card__bar"><span className="t-card">{photo.caption}</span></div></li>)}</ul>
+    </section>
+    <section className="section section--lg split" aria-labelledby="feature-title">
+      <ImageFigure photo={story.feature.photo} className="feature-img feature-img--tall" />
+      <div className="split__copy"><h2 id="feature-title" className="t-title">{story.feature.heading}</h2><div className="rte">{story.feature.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>{index === 1 && <a className="btn" href={link('/bubble-tea/')}>{t.discoverBubbleTea}</a>}</div>
+    </section>
+    <section className="section section--lg qa" aria-labelledby="qa-title">
+      <div><h2 id="qa-title" className="t-title-md">{t.goodToKnow}</h2><div className="qa__more"><span className="mono">{related ? t.moreInBlog : t.onTheMenu}</span>{related ? <a href={link(`/blog/${related.slug}/`)}>{relatedLabel}</a> : <a href={link('/speisekarte/#banh-mi')}>{t.banhMiMenu}</a>}</div></div>
+      <div className="faq-box"><CategoryFAQ items={story.questions} /></div>
+    </section>
+  </>;
 }
 
 export function AboutEditorial() {
-  return <div className="about-editorial">
-    <section className="editorial-intro"><h2>Nicht auf eine Sache festgelegt</h2><div><p>Manche Besuche beginnen mit einem Getränk. Andere mit Hunger. Bei MONOCHA kannst du beides entdecken: Bubble Tea und Matcha auf der einen, Sushi und Poke-Bowls auf der anderen Seite.</p><p>Die Kategorien geben dir Orientierung; am Tisch gehören sie zusammen. Ein kurzer Halt zwischen zwei Erledigungen, etwas zu essen am Mittag oder ein Treffen mit jemandem, den du länger nicht gesehen hast: Komm so, wie dein Tag gerade ist.</p></div></section>
-    <section className="about-editorial-pair"><ImageFigure photo={{ image: 'guests-counter.jpg', alt: 'Gäste an der MONOCHA Theke', caption: 'Im Gespräch an der Theke' }} /><ImageFigure photo={{ image: 'place-guests-lav.jpg', alt: 'Gäste essen an einem Tisch bei MONOCHA', caption: 'Zu Gast in Heidenheim' }} /><div><h2>Komm vorbei,<br/>ganz ohne Anlass</h2><p>Manchmal reicht die Frage, worauf du gerade Lust hast. Ein vertrauter Favorit oder etwas, das du noch nicht probiert hast. Gemeinsam essen heißt dabei nicht, dass alle dasselbe wählen müssen.</p></div></section>
-    <section className="editorial-feature about-table-feature"><ImageFigure photo={{ image: 'team-counter.jpg', alt: 'Ein Mitarbeiter hinter der MONOCHA Theke', caption: 'Der Alltag hinter der Theke' }} /><div className="editorial-feature-copy"><h2>Mit Sorgfalt<br/>zubereitet</h2><p>Bevor ein Getränk oder ein Gericht vor dir steht, kommen viele kleine Handgriffe zusammen. Ein Glas wird gefüllt, ein Baguette geöffnet und belegt.</p><p>Bei MONOCHA gehören diese Momente ebenso zur Welt des Essens wie der erste Schluck und der erste Bissen. Auf unseren Themenseiten kannst du die einzelnen Richtungen näher kennenlernen.</p></div></section>
-    <section className="editorial-visit"><div><h2>Komm vorbei</h2><p>Schloss Arkaden<br />Karlstraße 12<br />89518 Heidenheim an der Brenz</p></div><div><dl className="visit-hours-inline"><div><dt>Montag – Samstag</dt><dd>09:30 – 19:00</dd></div><div><dt>Sonntag</dt><dd>Geschlossen</dd></div></dl><div className="visit-actions"><MapsCTA /><a className="footer-ig-button" href="https://www.instagram.com/monocha.heidenheim/" target="_blank" rel="noopener noreferrer">Instagram</a></div></div></section>
-  </div>;
+  const a = aboutText[useLang()];
+  const link = useLink();
+  return <>
+    <section className="section section--lg split split--top" aria-labelledby="about-intro-title">
+      <h2 id="about-intro-title" className="t-title">{a.introTitle}</h2>
+      <div className="rte" style={{ fontSize: 17, lineHeight: 1.65 }}>{a.introText.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+    </section>
+    <section className="section split split--flip" aria-labelledby="about-pair-title">
+      <div className="pair-media"><ImageFigure photo={{ image: 'guests-counter.jpg', ...a.pairPhotos[0] }} /><ImageFigure photo={{ image: 'place-guests-lav.jpg', ...a.pairPhotos[1] }} /></div>
+      <div className="split__copy"><h2 id="about-pair-title" className="t-title">{a.pairTitle}</h2><div className="rte"><p>{a.pairText}</p></div></div>
+    </section>
+    <section className="section section--lg split" aria-labelledby="about-care-title">
+      <ImageFigure photo={{ image: 'team-counter.jpg', ...a.carePhoto }} className="feature-img feature-img--tall" />
+      <div className="split__copy"><h2 id="about-care-title" className="t-title">{a.careTitle}</h2><div className="rte">{a.careText.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div><a className="btn" href={link('/speisekarte/')}>{a.careCta}</a></div>
+    </section>
+    <section className="visit visit--inset" aria-labelledby="about-visit-title">
+      <div><h2 id="about-visit-title" className="t-title">{a.visitTitle}</h2><dl className="visit__facts"><div><dt>{a.address}</dt><dd>Schloss Arkaden<br />Karlstraße 12<br />89518 Heidenheim an der Brenz</dd></div><div><dt>{a.hoursTitle}</dt><dd className="hours"><span>{a.days}</span><span>09:30 – 19:00</span><span>{a.sunday}</span><span>{a.closed}</span></dd></div></dl><div className="actions"><MapsCTA /><a className="btn btn--line" href="https://www.instagram.com/monocha.heidenheim/" target="_blank" rel="noopener noreferrer">Instagram</a></div></div>
+      <figure className="feature-img" style={{ aspectRatio: '3 / 2' }}><ResponsiveImage src="/images/monocha-schloss-arkaden.jpg" alt={a.visitAlt} width={1400} height={934} loading="lazy" sizes="(max-width: 1024px) 100vw, 45vw" /></figure>
+    </section>
+  </>;
 }
-

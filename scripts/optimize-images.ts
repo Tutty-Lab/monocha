@@ -1,18 +1,23 @@
 import sharp from 'sharp';
 import { readdir, mkdir, stat } from 'node:fs/promises';
+import { dirname } from 'node:path';
+import { homeImages, imageWidths } from '../src/imageWidths';
 const folder = 'public/images';
 await mkdir(`${folder}/responsive`, { recursive: true });
 let original = 0, optimized = 0;
-for (const file of await readdir(folder)) {
-  if (!file.endsWith('.jpg')) continue;
-  original += (await stat(`${folder}/${file}`)).size;
-  for (const width of (file === "monocha-winter-studio.jpg" ? [480, 800, 1067, 1280] : [480, 800, 1067])) {
-    const output = `${folder}/responsive/${file.slice(0, -4)}-${width}.webp`;
-    const source = await stat(`${folder}/${file}`);
+// JPEGs at the top of public/images, plus the approved homepage photos in public/images/home/<section>/.
+const files = [...(await readdir(folder)).filter(file => file.endsWith('.jpg')), ...Object.keys(homeImages)];
+for (const file of files) {
+  const source = await stat(`${folder}/${file}`);
+  original += source.size;
+  const base = file.replace(/\.(jpg|png)$/, '');
+  await mkdir(dirname(`${folder}/responsive/${base}`), { recursive: true });
+  for (const width of imageWidths(file)) {
+    const output = `${folder}/responsive/${base}-${width}.webp`;
     const cached = await stat(output).catch(() => null);
-    if (!cached || cached.mtimeMs < source.mtimeMs) await sharp(`${folder}/${file}`).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: file === "monocha-winter-studio.jpg" ? 92 : 80 }).toFile(output);
+    // Resize and re-encode only: no crop, colour or content changes.
+    if (!cached || cached.mtimeMs < source.mtimeMs) await sharp(`${folder}/${file}`).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: width > 1067 ? 84 : 80 }).toFile(output);
     if (width === 800) optimized += (await stat(output)).size;
   }
 }
-console.log(`Images: JPEG originals ${original} bytes; 800px WebP ${optimized} bytes (${Math.round((1 - optimized / original) * 100)}% smaller)`);
-
+console.log(`Images: originals ${original} bytes; 800px WebP ${optimized} bytes (${Math.round((1 - optimized / original) * 100)}% smaller)`);

@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useUI } from './content/ui';
 
 /** Muted ambient clips load near the viewport and pause offscreen. */
 export default function StoryFilm({ name, label }: { name: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [error, setError] = useState(false);
+  const t = useUI();
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
@@ -28,6 +30,6 @@ export default function StoryFilm({ name, label }: { name: string; label: string
   }, [name]);
   return <div className="story-film" data-film={name}>
     <video ref={ref} poster={`/images/${name}.jpg`} autoPlay loop controls={false} playsInline muted preload="none" disablePictureInPicture aria-label={label} onError={() => setError(true)} />
-    {error && <p className="film-error">Der Film kann gerade nicht abgespielt werden. Bitte lade die Seite erneut.</p>}
+    {error && <p className="film-error">{t.filmError}</p>}
   </div>;
 }

@@ -1,53 +1,176 @@
-import React, { useEffect, useState } from 'react';
-import { readConsent } from './CookieBanner';
-import Reviews from './Reviews';
+import React, { useEffect, useRef, useState } from 'react';
 import ResponsiveImage from './ResponsiveImage';
-import StoryFilm from './StoryFilm';
-import MapsCTA from './MapsCTA';
+import type { BlogPost } from './blogData';
+import { homeHeroSizes } from './imageWidths';
+import { Instagram, Pin } from './icons';
+import { instagramUrl, mapsDirectionsUrl } from './categories';
+import { menuGroups } from './MenuPage';
+import { formatPrice, useLang, useLink } from './i18n';
+import { useUI, type Rich } from './content/ui';
+import { itemName } from './content/menu';
 
-export function Welcome() {
-  return <section className="welcome"><h1>Bubble Tea, Matcha<br />&amp; Sushi in Heidenheim</h1><p className="welcome-description">MONOCHA ist dein Bubble Tea Shop in den Schloss Arkaden: Milk Tea und Fruit Tea mit selbst gekochten Perlen, frisch aufgeschlagener Matcha und dazu Sushi und Poke-Bowls. Zum Hiertrinken oder zum Mitnehmen.</p></section>;
+export function PostCard({ post }: { post: BlogPost }) {
+  const href = useLink()(`/blog/${post.slug}/`);
+  const readMore = useUI().blogUi.readMore;
+  return <article className="post-card">
+    <a className="post-card__media" href={href} tabIndex={-1} aria-hidden="true"><ResponsiveImage src={`/images/${post.image}`} alt="" width={1067} height={1600} loading="lazy" sizes="(max-width: 760px) 100vw, 33vw" /></a>
+    <span className="mono">{post.category}</span>
+    <h3 className="t-card"><a href={href}>{post.title}</a></h3>
+    <p>{post.description}</p>
+    <a className="link" href={href} aria-label={`${readMore}: ${post.title}`}>{readMore}</a>
+  </article>;
 }
-const teas = [
-  {name:'Matcha',film:'tea-pour',title:'Matcha wird angerührt',text:'Mit dem Besen wird der Matcha in einer Schale angerührt. Ein Blick auf die Zubereitung, bevor der Tee ins Glas kommt.',link:'Matcha Latte, Mango oder Erdbeer? Die Getränkekarte zeigt dir alle Varianten.'},
-  {name:'Mango',film:'tea-mango',title:'Frucht im Vordergrund',text:'Leuchtendes Mango trifft auf grünen Tee. Im Film siehst du, wie die Farben beim Eingießen ineinanderlaufen.',link:'Von Mango-Maracuja bis Guave-Pfirsich: Entdecke die Eistees auf unserer Karte.'},
-  {name:'Eistee',film:'tea-trio',title:'Drei Sorten, ein Becher',text:'Frucht, Tee und Eis kommen Schicht für Schicht in den MONOCHA Becher. So entstehen unsere Eistees direkt hinter der Theke.',link:'Zehn Eistee-Sorten findest du auf unserer Karte.'},
-  {name:'Beeren',film:'tea-berry',title:'Ein Glas, mehrere Schichten',text:'Vom Fruchtanteil bis zum letzten Eingießen: Unsere Kamera bleibt bei den Handgriffen hinter der Theke.',link:'Erdbeere oder Blaubeere findest du auch in unserer Matcha-Auswahl.'},
-];
-function TeaStudio(){
-  const [active,setActive]=useState(0);const tea=teas[active];
-  return <section className="tea-studio" aria-labelledby="tea-title"><header className="tea-studio-heading"><h2 id="tea-title">Vom Shaker <br />in den Becher</h2><p>Bubble Tea, Matcha oder Fruit Tea: Wähle deinen Blick hinter die Theke</p></header><div className="tea-selector" role="group" aria-label="Getränkefilm auswählen">{teas.map((t,i)=><button key={t.name} aria-pressed={active===i} onClick={()=>setActive(i)}>{t.name}</button>)}</div><figure><StoryFilm key={tea.film} name={tea.film} label={`${tea.name}: Zubereitung bei MONOCHA`}/></figure><div className="tea-notes" aria-live="polite"><h3>{tea.title}</h3><p>{tea.text}</p><a href="/bubble-tea/" className="text-link">Bubble Tea entdecken</a></div></section>;
-}
-export function Winter(){return <section className="season-edit" aria-labelledby="season-title"><div className="season-copy"><h2 id="season-title">So entsteht <br />dein Winterdrink</h2><p>Eis, Milch, Kaffee oder Matcha, darauf Creme, Keks und Kakao: Zwei Filme zeigen Biscoff Kaffee und Tiramisu Matcha vom ersten Eingießen bis zum fertigen Becher.</p><a className="text-link" href="/speisekarte/#winter">Winterdrinks & Preise</a></div><figure><StoryFilm name="winter-biscoff-kaffee" label="Biscoff Kaffee und Tiramisu Kaffee werden zubereitet"/></figure><figure><StoryFilm name="winter-tiramisu-matcha" label="Tiramisu Matcha wird geschichtet"/></figure></section>}
-function Counter(){return <section className="counter-story" aria-labelledby="counter-title"><div className="counter-heading"><h2 id="counter-title">Hinter der Theke</h2><p>Perlen kochen, Tee aufgießen, Frucht und Eis dazu: Jeder Bubble Tea wird bei MONOCHA frisch gemischt. Hier siehst du den Alltag an unserer Bubble-Tea-Bar.</p></div><div className="counter-gallery"><figure><ResponsiveImage src="/images/pour-cinematic.jpg" alt="Mango-Tee wird in einen MONOCHA Becher gegossen" loading="lazy" width="1067" height="1600"/></figure><figure><ResponsiveImage src="/images/counter-cheers-lav.jpg" alt="Erdbeer- und Mango-Bubble-Tea in MONOCHA Bechern" loading="lazy" width="1067" height="1600"/></figure><div className="counter-detail"><ResponsiveImage src="/images/golden-caramel-lav.jpg" alt="Golden Caramel Bubble Tea mit Perlen" loading="lazy" width="1280" height="720"/><h3>Welches Topping?</h3><p>Brown Sugar Tapioka, Cream Cheese, Litchi Jelly oder Popping Boba mit Mango, Erdbeere und Maracuja: jedes Topping für 0,50 €.</p><a className="text-link" href="/speisekarte/#extras">Alle Toppings ansehen</a></div></div></section>}
-function Place(){return <section className="place-story" aria-labelledby="place-title"><figure className="place-main"><ResponsiveImage src="/images/place-guests-lav.jpg" alt="Drei Gäste sitzen mit MONOCHA Bubble Tea an einem Tisch" loading="lazy" width="1536" height="1024"/></figure><div className="place-copy"><h2 id="place-title">Ein Platz für dich</h2><p>Ein Tisch unter den Leuchten, ein Gespräch an der Theke. In den Schloss Arkaden gehört MONOCHA zum Stadtalltag — für ein Essen vor Ort oder etwas auf die Hand.</p><a className="text-link" href="/ueber-monocha/">Menschen & MONOCHA</a></div></section>}
-function Questions(){const items=[{q:'Wo gibt es Bubble Tea in Heidenheim?',a:'Bei MONOCHA in den Schloss Arkaden, Karlstraße 12, Montag bis Samstag von 09:30 bis 19:00 Uhr. Neben Bubble Tea gibt es Matcha und Sushi.'},{q:'Kann ich meine Bestellung mitnehmen?',a:'Ja, du kannst bei MONOCHA vor Ort essen oder deine Auswahl mitnehmen.'},{q:'Wo stehen die Preise und Zutaten?',a:'Unsere Online-Speisekarte zeigt Getränke, Gerichte und Preise. Bei Allergien frage bitte vor der Bestellung direkt beim Team nach der aktuellen Zusammensetzung.'},{q:'Muss ich für Sushi rohen Fisch mögen?',a:'Nein. Auf unserer Karte stehen auch Maki mit Avocado oder Gurke und Inside-Out-Varianten mit Gemüse. Die einzelnen Zutaten findest du in der Speisekarte.'}];return <section className="questions"><h2>Vor deinem Besuch</h2><div>{items.map(i=><details key={i.q}><summary>{i.q}<svg aria-hidden="true" className="question-icon" width="20" height="20" viewBox="0 0 20 20"><path d="M3 10h14M10 3v14" stroke="currentColor" strokeWidth="1.5"/></svg></summary><p>{i.a}</p></details>)}</div></section>}
-export function VisitMap(){const [show,setShow]=useState(false);useEffect(()=>{if(readConsent()==='all')setShow(true);const on=(e:Event)=>{if((e as CustomEvent).detail==='all')setShow(true)};window.addEventListener('monocha:consent',on);return()=>window.removeEventListener('monocha:consent',on)},[]);return <div className="visit-map">{show?<iframe title="MONOCHA auf Google Maps" src="https://maps.google.com/maps?cid=7938769932050256755&z=17&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/>:<div className="visit-map-placeholder visit-map-static"><img src="/images/visit-map.jpg" alt="Karte: MONOCHA in den Schloss Arkaden, Karlstraße 12, Heidenheim" width={1200} height={700} loading="lazy" decoding="async"/><span className="visit-map-pin">MONOCHA · Schloss Arkaden</span><div className="visit-map-actions"><a href="https://www.google.com/maps/dir/?api=1&destination=MONOCHA,+Karlstra%C3%9Fe+12,+89518+Heidenheim" target="_blank" rel="noopener">Route planen</a><button type="button" onClick={()=>setShow(true)} title="Lädt Google Maps (Daten werden an Google übermittelt)">Interaktive Karte</button></div></div>}</div>}
-function Visit(){return <section className="visit-guide visit-v2" id="besuch"><div className="visit-info"><h2>Wir sehen uns<br />in Heidenheim</h2><div className="visit-card"><div className="visit-row"><span className="visit-label">Adresse</span><p>Schloss Arkaden, Karlstraße 12<br />89518 Heidenheim an der Brenz</p></div><div className="visit-row"><span className="visit-label">Öffnungszeiten</span><dl><div><dt>Mo – Sa</dt><dd>09:30 – 19:00</dd></div><div><dt>Sonntag</dt><dd>Geschlossen</dd></div></dl></div></div><div className="visit-actions"><MapsCTA /><a className="footer-ig-button" href="https://www.instagram.com/monocha.heidenheim/" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg> Instagram</a></div></div><figure className="visit-photo"><ResponsiveImage src="/images/monocha-schloss-arkaden.jpg" alt="MONOCHA in den Schloss Arkaden Heidenheim" loading="lazy" width={1400} height={934} sizes="(max-width: 900px) 100vw, 50vw"/></figure></section>}
-export function Team(){return <section className="home-team" aria-labelledby="team-title"><figure><ResponsiveImage src="/images/team-counter.jpg" alt="Ein Mitarbeiter arbeitet an der MONOCHA Theke" loading="lazy" width={1067} height={1600}/></figure><div><h2 id="team-title">Die Menschen<br/>hinter MONOCHA</h2><p>Unsere Bilder zeigen das Team dort, wo du ihm begegnest: hinter der Theke. Beim Anrühren von Matcha, beim Belegen eines Bánh Mì und beim Zubereiten deiner Getränke.</p><p>Du möchtest wissen, welche Füllung in dein Baguette kommt oder was die Getränke unterscheidet? Sprich uns bei deinem Besuch an. Die Karte gibt dir einen ersten Überblick, das Gespräch geht vor Ort weiter.</p><a className="text-link" href="/ueber-monocha/">Unser Team & unser Café</a></div></section>}
-const signature=[
-  {name:'Matcha Erdbeer',group:'Matcha',price:'5,00 / 5,50 €',image:'sig-matcha-erdbeer.jpg',alt:'Erdbeer Matcha Latte im MONOCHA Becher',href:'/speisekarte/#matcha'},
-  {name:'Matcha Mango',group:'Matcha',price:'5,00 / 5,50 €',image:'sig-matcha-mango.jpg',alt:'Mango Matcha Latte im MONOCHA Becher',href:'/speisekarte/#matcha'},
-  {name:'Mango-Maracuja',group:'Fruit Tea',price:'4,00 / 4,50 €',image:'sig-mango-maracuja-new.jpg',alt:'Mango-Maracuja Eistee im MONOCHA Becher',href:'/speisekarte/#eistee'},
-  {name:'Chicken Banh Mi',group:'Bánh Mì',price:'6,00 €',image:'sig-banh-mi.jpg',alt:'Chicken Banh Mi mit MONOCHA Tee',href:'/speisekarte/#banh-mi'},
-];
-const fresh=[
-  {image:'fresh-erdbeer-lav.jpg',name:'Erdbeer Matcha Latte',alt:'Erdbeer Matcha Latte bei MONOCHA Bubble Tea in den Schloss Arkaden Heidenheim'},
-  {image:'fresh-taro-lav.jpg',name:'Taro Matcha',alt:'Taro Matcha Bubble Tea bei MONOCHA in den Schloss Arkaden Heidenheim'},
-  {image:'fresh-brown-sugar-lav.jpg',name:'Brown Sugar Milk Tea',alt:'Brown Sugar Milk Tea mit Tapioka-Perlen bei MONOCHA Heidenheim'},
-  {image:'fresh-mango-lav.jpg',name:'Mango Matcha',alt:'Mango Matcha Bubble Tea bei MONOCHA in den Schloss Arkaden Heidenheim'},
-];
-function GalleryControls({target,label}:{target:string,label:string}){
- const move=(event:React.MouseEvent<HTMLButtonElement>,direction:number)=>{
-  const track=event.currentTarget.closest('section')?.querySelector<HTMLElement>(target);
-  if(!track)return;
-  const item=track.firstElementChild as HTMLElement|null;
-  const gap=parseFloat(getComputedStyle(track).columnGap)||0;
-  track.scrollBy({left:direction*((item?.getBoundingClientRect().width||200)+gap),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
- };
- return <div className="gallery-controls" role="group" aria-label={label}>{[-1,1].map(direction=><button type="button" key={direction} onClick={event=>move(event,direction)} aria-label={direction<0?'Zurück':'Weiter'}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={direction<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>)}</div>;
-}
-export function FreshShots(){return <section className="fresh-shots" aria-labelledby="fresh-title"><header className="signature-heading"><h2 id="fresh-title">Frisch aus den Schloss Arkaden</h2><GalleryControls target=".fresh-grid" label="Fotos wechseln"/><p>Echte Fotos aus unserem Bubble Tea Shop in Heidenheim, so wie du deinen Drink bei uns bekommst.</p></header><ul className="fresh-grid" tabIndex={0} aria-label="Fotos, seitlich scrollbar">{fresh.map(p=><li key={p.image}><figure><ResponsiveImage src={`/images/${p.image}`} alt={p.alt} loading="lazy" width={1600} height={2000} sizes="(max-width: 900px) 50vw, 25vw"/></figure></li>)}</ul></section>}
 
-export function Signature(){return <section className="signature-products" aria-labelledby="signature-title"><header className="signature-heading"><h2 id="signature-title">Unsere Lieblinge</h2><GalleryControls target=".signature-grid" label="Lieblingsprodukte wechseln"/><p>Unsere beliebtesten Bubble Teas, Matcha-Drinks und Sushi. Alle Varianten und Preise findest du in der Speisekarte.</p></header><ul className="signature-grid" tabIndex={0} aria-label="Lieblingsprodukte, seitlich scrollbar">{signature.map(p=><li key={p.name}><a href={p.href}><ResponsiveImage src={`/images/${p.image}`} alt={p.alt} loading="lazy" width={1200} height={1200} sizes="(max-width: 760px) 50vw, 25vw"/><h3>{p.name}</h3><span className="signature-price">{p.price}</span></a></li>)}</ul></section>}
-export default function HomeExperience({before}:{before?:React.ReactNode}){return <>{before}<Counter/><Place/><Reviews/><Questions/><Visit/></>}
+/* Homepage: five sections, approved photos in public/images/home/. */
+const photo = (path: string) => `/images/home/${path}`;
+
+/** A paragraph whose links ([base path, text]) point into the current language. */
+function RichText({ parts }: { parts: Rich }) {
+  const link = useLink();
+  return <>{parts.map((part, i) => typeof part === 'string' ? part : <a key={i} href={link(part[0])}>{part[1]}</a>)}</>;
+}
+
+function Hero() {
+  const t = useUI();
+  return <section className="home-hero" aria-labelledby="home-title">
+    <div className="home-hero__text">
+      <div className="home-hero__copy">
+        <h2 id="home-title" className="home-hero__title">MONOCHA</h2>
+        <p className="home-hero__address"><span>Schloss Arkaden · Karlstraße 12</span> <span>89518 Heidenheim an der Brenz</span></p>
+      </div>
+      <div className="home-hero__actions">
+        <a className="btn" href={mapsDirectionsUrl} target="_blank" rel="noopener noreferrer"><Pin />{t.route}<span className="sr-only">{t.routeMaps}</span></a>
+        <a className="home-hero__ig" href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={t.instagramLabel}><Instagram /></a>
+      </div>
+    </div>
+    <div className="home-hero__media">
+      <ResponsiveImage src={photo('01-hero/hero-matcha.jpg')} alt={t.homePage.heroAlt} width={1080} height={1350} loading="eager" fetchPriority="high" sizes={homeHeroSizes} />
+    </div>
+  </section>;
+}
+
+/** Welcome text with the page's H1, right after the hero (SEO copy, in MONOCHA's own words). */
+function Intro() {
+  const t = useUI().homePage;
+  return <section className="home-intro" aria-labelledby="home-h1">
+    <p className="home-intro__display">{t.introDisplay}</p>
+    <h1 id="home-h1" className="home-intro__title">{t.introH1}</h1>
+    <p className="home-intro__text"><RichText parts={t.intro} /></p>
+  </section>;
+}
+
+// Matchasome-style collage: Matcha large on the left, Bubble Tea over Bánh mì in the middle,
+// Kaffee tall on the right (each slot sets its own crop in site.css). Stacked on phones.
+const collections = [
+// Title and alt text come from content/ui.ts in the same order.
+  { slot: 'matcha', href: '/matcha/', image: '02-collections/matcha.jpg' },
+  { slot: 'bubble-tea', href: '/bubble-tea/', image: '02-collections/bubble-tea.jpg' },
+  { slot: 'kaffee', href: '/kaffee/', image: '02-collections/kaffee.jpg' },
+  { slot: 'banh-mi', href: '/banh-mi/', image: '02-collections/banh-mi.jpg' },
+];
+
+function Collections() {
+  const t = useUI().homePage;
+  const link = useLink();
+  return <section className="home-collections" aria-labelledby="collections-title">
+    <div className="home-head">
+      <h2 id="collections-title" className="home-h2">{t.collectionsTitle}</h2>
+      <a className="btn btn--line" href={link('/speisekarte/')}>{t.toMenu}</a>
+    </div>
+    <ul className="home-collage">{collections.map((item, i) => <li key={item.href} className={`home-collage__item home-collage__item--${item.slot}`}><a className="home-collection" href={link(item.href)}>
+      <ResponsiveImage src={photo(item.image)} alt={t.collections[i].alt} width={1600} height={1600} loading="lazy" sizes="(max-width: 760px) 100vw, 40vw" />
+      <h3 className="home-collection__label">{t.collections[i].title}</h3>
+    </a></li>)}</ul>
+  </section>;
+}
+
+/* No reliable match to a menu item, so every cup carries the neutral label "Bubble Tea" and no price. */
+// Matched to the menu by what is visible in each cup; name, price and menu section come
+// from menuGroups, so a renamed or removed menu item fails the build instead of showing stale data.
+const drinks = [
+// Alt text comes from content/ui.ts in the same order.
+  { image: '03-essentials/drink-01.png', name: 'Matcha Erdbeer' },
+  { image: '03-essentials/drink-02.png', name: 'Taro Dream Milk Tea' },
+  { image: '03-essentials/drink-03.png', name: 'Brown Sugar Milk Tea' },
+  { image: '03-essentials/drink-04.png', name: 'Mango Paradise Milk Tea' },
+].map(drink => {
+  const group = menuGroups.find(g => g.items.some(item => item.name === drink.name));
+  const item = group?.items.find(entry => entry.name === drink.name);
+  if (!group || !item) throw new Error(`Bubble Tea "${drink.name}" fehlt in der Speisekarte`);
+  const [medium, large] = item.price.replace(/\s*€$/, '').split(' / ');
+  return { ...drink, href: `/speisekarte/#${group.id}`, price: large ? `M ${medium} € · L ${large} €` : item.price };
+});
+function Essentials() {
+  // On narrow screens the row scrolls sideways (swipe); then it takes keyboard focus too.
+  const row = useRef<HTMLUListElement>(null);
+  const lang = useLang();
+  const t = useUI().homePage;
+  const link = useLink();
+  const [scrollable, setScrollable] = useState(false);
+  useEffect(() => {
+    const element = row.current;
+    if (!element) return;
+    const update = () => setScrollable(element.scrollWidth > element.clientWidth + 2);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  return <section className="home-essentials" aria-labelledby="essentials-title">
+    <div className="home-head">
+      <h2 id="essentials-title" className="home-h2">{t.essentialsTitle}</h2>
+      <a className="btn btn--line" href={link('/speisekarte/#milchtee')}>{t.allMilkTeas}</a>
+    </div>
+    <ul ref={row} className="home-drinks" tabIndex={scrollable ? 0 : undefined} aria-label={scrollable ? t.scrollable : undefined}>
+      {drinks.map((drink, i) => <li className="home-drink" key={drink.image}><a href={link(drink.href)}>
+        <span className="home-drink__media"><ResponsiveImage src={photo(drink.image)} alt={t.drinkAlts[i]} width={1122} height={1402} loading="lazy" sizes="(max-width: 760px) 74vw, 23vw" /></span>
+        <span className="home-drink__title">{itemName(lang, drink.name)}</span>
+        <span className="home-drink__price">{formatPrice(lang, drink.price)}</span>
+      </a></li>)}
+    </ul>
+  </section>;
+}
+
+// Title, alt and text come from content/ui.ts in the same order.
+const featureImages = ['04-features/01-handwerk.jpg', '04-features/02-kreationen.jpg', '04-features/03-auszeit.jpg'];
+type FeatureItem = { title: string; alt: string; text: string; image: string };
+/* Petrol cards with the photo set inside a thin frame, a lime number instead of a plus
+   button, and the copy always visible (Matchasome uses black cards that expand). */
+function Feature({ item, index }: { item: FeatureItem; index: number }) {
+  return <li className="home-feature">
+    <div className="home-feature__media"><ResponsiveImage src={photo(item.image)} alt={item.alt} width={1400} height={1400} loading="lazy" sizes="(max-width: 760px) 100vw, 33vw" /></div>
+    <div className="home-feature__body">
+      <div className="home-feature__top">
+        <h3 className="home-feature__title">{item.title}</h3>
+        <span className="home-feature__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      </div>
+      <p>{item.text}</p>
+    </div>
+  </li>;
+}
+function Features() {
+  const t = useUI().homePage;
+  return <section className="home-features" aria-labelledby="features-title">
+    <div className="home-head home-head--stack">
+      <h2 id="features-title" className="home-h2">{t.featuresTitle}</h2>
+      <p>{t.featuresIntro}</p>
+    </div>
+    <ul className="home-features__grid">{featureImages.map((image, index) => <Feature key={image} item={{ ...t.features[index], image }} index={index} />)}</ul>
+  </section>;
+}
+
+function Brand() {
+  const t = useUI().homePage;
+  const link = useLink();
+  return <section className="home-brand" aria-labelledby="brand-title">
+    <div className="home-brand__media"><ResponsiveImage src={photo('05-brand/wide-lifestyle.jpg')} alt={t.brandAlt} width={2400} height={1350} loading="lazy" sizes="100vw" /></div>
+    <div className="home-brand__body">
+      <h2 id="brand-title" className="home-brand__title">{t.brandTitle}</h2>
+      <div><p>{t.brandLine}</p><a className="btn" href={link('/ueber-monocha/')}>{t.moreAbout}</a></div>
+    </div>
+  </section>;
+}
+
+export default function HomeExperience() {
+  return <div className="home"><Hero /><Intro /><Collections /><Essentials /><Features /><Brand /></div>;
+}

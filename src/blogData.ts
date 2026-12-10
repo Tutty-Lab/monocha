@@ -1,6 +1,11 @@
+import type { Lang } from './i18n';
+import { postText } from './content/blog';
+
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Shorter <title> when "title | MONOCHA" would pass 60 characters; the page keeps `title` as its H1. */
+  metaTitle?: string;
   description: string;
   image: string;
   alt: string;
@@ -15,8 +20,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'bubble-tea-heidenheim',
     title: 'Bubble Tea in Heidenheim: Sorten, Toppings und Preise',
-    description: 'Wo gibt es Bubble Tea in Heidenheim? Alle Milk Teas und Fruit Teas bei MONOCHA in den Schloss Arkaden, mit Toppings, Größen, Preisen und Tipps für die erste Bestellung.',
-    image: 'category-bubble-tea-lav.jpg',
+    metaTitle: 'Bubble Tea in Heidenheim: Sorten & Preise | MONOCHA',
+    description: 'Wo gibt es Bubble Tea in Heidenheim? Alle Milk Teas und Fruit Teas bei MONOCHA in den Schloss Arkaden, mit Toppings, Größen, Preisen und Bestelltipps.',
+    image: 'blog-bubble-tea-heidenheim.jpg',
     alt: 'Bubble Tea und Matcha in MONOCHA Bechern vor lavendelfarbenem Hintergrund',
     category: 'Bubble Tea',
     sections: [
@@ -61,8 +67,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'matcha-heidenheim',
     title: 'Matcha in Heidenheim: Matcha Latte, Mango, Erdbeer und mehr',
+    metaTitle: 'Matcha in Heidenheim: Latte, Mango, Erdbeer | MONOCHA',
     description: 'Matcha Latte in Heidenheim: Was Matcha ausmacht, welche Matcha-Drinks es bei MONOCHA in den Schloss Arkaden gibt und welche Sorte zu dir passt.',
-    image: 'hero-matcha-purple.jpg',
+    image: 'blog-matcha-heidenheim.jpg',
     alt: 'Zwei Matcha-Getränke mit Creme bei MONOCHA',
     category: 'Matcha',
     sections: [
@@ -100,8 +107,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'sushi-heidenheim',
     title: 'Sushi in Heidenheim: Maki, Inside-Out, Sushi-Boxen und Poke-Bowls',
-    description: 'Sushi in Heidenheim bei MONOCHA in den Schloss Arkaden: Maki ab 3,50 €, Inside-Out, Futo, Sushi-Boxen und Poke-Bowls, vegetarisch oder mit Lachs, auch zum Mitnehmen.',
-    image: 'table-mix-lav.jpg',
+    metaTitle: 'Sushi in Heidenheim: Maki, Boxen & Bowls | MONOCHA',
+    description: 'Sushi in Heidenheim bei MONOCHA in den Schloss Arkaden: Maki ab 3,50 €, Inside-Out, Futo, Sushi-Boxen und Poke-Bowls, auch vegetarisch und zum Mitnehmen.',
+    image: 'blog-sushi-heidenheim.jpg',
     alt: 'Sushi, Poke-Bowls und Getränke auf einem MONOCHA Tisch',
     category: 'Sushi',
     sections: [
@@ -145,7 +153,7 @@ export const blogPosts: BlogPost[] = [
     slug: 'vietnamesischer-kaffee',
     title: 'Vietnamesischer Kaffee: Was ist Cà phê sữa đá?',
     description: 'Vietnamesischer Kaffee mit Kondensmilch erklärt: Herkunft, Geschmack und Zubereitung, und wo du Cà phê sữa đá in Heidenheim trinken kannst.',
-    image: 'category-kaffee-lav.jpg',
+    image: 'blog-vietnamesischer-kaffee.jpg',
     alt: 'Kaffee mit Phin-Filter und Tiramisu Kaffee vor lavendelfarbenem Hintergrund',
     category: 'Kaffee',
     sections: [
@@ -183,7 +191,7 @@ export const blogPosts: BlogPost[] = [
     slug: 'matcha-oder-kaffee',
     title: 'Matcha oder Kaffee: Was passt zu deinem Geschmack?',
     description: 'Matcha und Kaffee unterscheiden sich in Zubereitung und Geschmack. Ein verständlicher Einstieg für deine nächste Getränkewahl bei MONOCHA.',
-    image: 'hero-matcha-purple.jpg',
+    image: 'blog-matcha-oder-kaffee.jpg',
     alt: 'Zwei grüne Matcha-Getränke in Gläsern auf einem Tablett',
     category: 'Getränkewissen',
     sections: [
@@ -228,8 +236,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'was-ist-bubble-tea',
     title: 'Was ist Bubble Tea? Perlen, Milk Tea und Fruit Tea erklärt',
-    description: 'Woher kommt Bubble Tea, was sind Tapioka-Perlen und Popping Boba, und was ist der Unterschied zwischen Milk Tea und Fruit Tea? Der Guide von MONOCHA aus Heidenheim.',
-    image: 'fresh-mango-lav.jpg',
+    metaTitle: 'Was ist Bubble Tea? Perlen & Sorten erklärt | MONOCHA',
+    description: 'Woher kommt Bubble Tea, was sind Tapioka-Perlen und Popping Boba, und was unterscheidet Milk Tea von Fruit Tea? Der Guide von MONOCHA aus Heidenheim.',
+    image: 'blog-was-ist-bubble-tea.jpg',
     alt: 'Mango Matcha im MONOCHA Becher vor lavendelfarbenem Hintergrund',
     category: 'Bubble Tea',
     sections: [
@@ -267,3 +276,10 @@ export const blogPosts: BlogPost[] = [
   },
 
 ];
+
+/** The posts in a language; slugs, photos and sources stay the German post's. */
+export const blogPostsIn = (lang: Lang): BlogPost[] => blogPosts.map(post => {
+  const text = postText[lang]?.[post.slug];
+  // A translation without its own metaTitle must not inherit the German one.
+  return text ? { ...post, metaTitle: undefined, ...text } : post;
+});
