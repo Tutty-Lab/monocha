@@ -568,3 +568,8 @@ html:not(.past-fold) .maps-cta-floating, html:not(.past-fold) .ig-floating { opa
   .home-drink { scroll-snap-align: start; }
   .home-features__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
+
+/* Narrow-screen audit: preserve readable labels without horizontal overflow. */
+.legal-page { overflow-wrap:anywhere; hyphens:auto; }
+.split__copy > .btn { max-width:100%; white-space:normal; text-align:center; line-height:1.2; }
+.faq-q { overflow-wrap:anywhere; }

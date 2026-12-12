@@ -1,0 +1,580 @@
+{
+  "pages": [
+    {
+      "page": "Bánh Mì",
+      "version": "V3",
+      "approved_filename": "de-banh-mi-redesign-v3.html",
+      "html": "html/de-banh-mi.html",
+      "implementation": "implementation/de-banh-mi.html",
+      "images": [
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        },
+        {
+          "alt": "Frisch belegtes Bánh Mì bei MONOCHA",
+          "asset": "assets/banh-mi/01-banh-mi-hero.webp",
+          "role": "banh-mi-photo-01"
+        },
+        {
+          "alt": "Zwei frisch belegte Bánh Mì auf Holztabletts",
+          "asset": "assets/banh-mi/02-banh-mi-auf-dem-tisch.webp",
+          "role": "banh-mi-photo-02"
+        },
+        {
+          "alt": "Gast genießt ein Bánh Mì bei MONOCHA",
+          "asset": "assets/banh-mi/05-banh-mi-genuss.webp",
+          "role": "banh-mi-photo-03"
+        },
+        {
+          "alt": "Bánh Mì Nahaufnahme",
+          "asset": "assets/banh-mi/03-banh-mi-detail.webp",
+          "role": "banh-mi-photo-04"
+        },
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        }
+      ]
+    },
+    {
+      "page": "Matcha",
+      "version": "V1",
+      "approved_filename": "de-matcha-redesign-v1.html",
+      "html": "html/de-matcha.html",
+      "implementation": "implementation/de-matcha.html",
+      "images": [
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        },
+        {
+          "alt": "Zwei Matcha-Getränke mit Creme und Keks bei MONOCHA",
+          "asset": "assets/matcha/matcha-hero.webp",
+          "role": "matcha-photo-01"
+        },
+        {
+          "alt": "Tiramisu Matcha mit Löffelbiskuit und Matchapulver",
+          "asset": "assets/matcha/matcha-tiramisu.webp",
+          "role": "matcha-photo-02"
+        },
+        {
+          "alt": "Biscoff und Tiramisu Matcha auf einem Holztablett",
+          "asset": "assets/matcha/matcha-biscoff-tiramisu.webp",
+          "role": "matcha-photo-03"
+        },
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        }
+      ]
+    },
+    {
+      "page": "Kaffee",
+      "version": "V1",
+      "approved_filename": "de-kaffee-redesign-v1.html",
+      "html": "html/de-kaffee.html",
+      "implementation": "implementation/de-kaffee.html",
+      "images": [
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        },
+        {
+          "alt": "Tiramisu Kaffee mit Löffelbiskuit und Kakao bei MONOCHA",
+          "asset": "assets/kaffee/kaffee-hero.webp",
+          "role": "kaffee-photo-01"
+        },
+        {
+          "alt": "Kaffee wird frisch über Milch und Eis gegossen",
+          "asset": "assets/kaffee/kaffee-aufgiessen.webp",
+          "role": "kaffee-photo-02"
+        },
+        {
+          "alt": "Ein Kaffeegetränk wird mit Creme verfeinert",
+          "asset": "assets/kaffee/kaffee-creme.webp",
+          "role": "kaffee-photo-03"
+        },
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        }
+      ]
+    },
+    {
+      "page": "Sushi & Bowls",
+      "version": "V1",
+      "approved_filename": "de-sushi-redesign-v1.html",
+      "html": "html/de-sushi.html",
+      "implementation": "implementation/de-sushi.html",
+      "images": [
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        },
+        {
+          "alt": "Maki mit Lachs und Avocado, dazu Poke-Bowls bei MONOCHA",
+          "asset": "assets/sushi/sushi-hero.webp",
+          "role": "sushi-photo-01"
+        },
+        {
+          "alt": "Ein Tisch mit Sushi, Poke-Bowls und Bubble Tea bei MONOCHA",
+          "asset": "assets/sushi/sushi-tisch.webp",
+          "role": "sushi-photo-02"
+        },
+        {
+          "alt": "Poke-Bowl mit Garnelen und frischem Gemüse",
+          "asset": "assets/sushi/sushi-poke.webp",
+          "role": "sushi-photo-03"
+        },
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        }
+      ]
+    },
+    {
+      "page": "Bubble Tea",
+      "version": "V1",
+      "approved_filename": "de-bubble-tea-redesign-v1.html",
+      "html": "html/de-bubble-tea.html",
+      "implementation": "implementation/de-bubble-tea.html",
+      "images": [
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        },
+        {
+          "alt": "Drei frisch gemischte Fruit Teas in MONOCHA-Bechern",
+          "asset": "assets/bubble-tea/bubble-fruit-tea-hero.webp",
+          "role": "bubble-tea-photo-01"
+        },
+        {
+          "alt": "Ein fruchtiger Tee wird frisch in einen MONOCHA-Becher gegossen",
+          "asset": "assets/bubble-tea/bubble-tea-zubereitung.webp",
+          "role": "bubble-tea-photo-02"
+        },
+        {
+          "alt": "Mango-Maracuja Fruit Tea mit Topping",
+          "asset": "assets/bubble-tea/bubble-tea-mango.webp",
+          "role": "bubble-tea-photo-03"
+        },
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        }
+      ]
+    },
+    {
+      "page": "Über Monocha",
+      "version": "V5",
+      "approved_filename": "de-ueber-monocha-redesign-v5.html",
+      "html": "html/de-ueber-monocha.html",
+      "implementation": "implementation/de-ueber-monocha.html",
+      "images": [
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        },
+        {
+          "alt": "Blick auf die MONOCHA-Theke mit zwei Personen bei der Arbeit in Heidenheim",
+          "asset": "assets/ueber-monocha/about-counter-hero.webp",
+          "role": "about-counter-hero"
+        },
+        {
+          "alt": "Drei Menschen genießen ihre Getränke bei MONOCHA",
+          "asset": "assets/ueber-monocha/about-three-guests.webp",
+          "role": "about-three-guests"
+        },
+        {
+          "alt": "Frische Zubereitung an der MONOCHA-Theke",
+          "asset": "assets/ueber-monocha/about-counter-preparation.webp",
+          "role": "about-counter-preparation"
+        },
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        }
+      ]
+    },
+    {
+      "page": "Blog",
+      "version": "V1",
+      "approved_filename": "de-blog-redesign-v1.html",
+      "html": "html/de-blog.html",
+      "implementation": "implementation/de-blog.html",
+      "images": [
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        },
+        {
+          "alt": "Zwei Personen im MONOCHA-Café in Heidenheim",
+          "asset": "assets/blog/blog-hero.webp",
+          "role": "blog-photo-01"
+        },
+        {
+          "alt": "Getränkezubereitung an der MONOCHA-Theke",
+          "asset": "assets/blog/blog-bubble-tea.webp",
+          "role": "blog-photo-02"
+        },
+        {
+          "alt": "Zwei Matcha-Kreationen bei MONOCHA",
+          "asset": "assets/blog/blog-matcha.webp",
+          "role": "blog-photo-03"
+        },
+        {
+          "alt": "Sushi auf einem Holzbrett bei MONOCHA",
+          "asset": "assets/blog/blog-sushi.webp",
+          "role": "blog-photo-04"
+        },
+        {
+          "alt": "Milch wird in ein Glas gegossen",
+          "asset": "assets/blog/blog-kaffee.webp",
+          "role": "blog-photo-05"
+        },
+        {
+          "alt": "Getränke auf einem Tisch bei MONOCHA",
+          "asset": "assets/blog/blog-drinks.webp",
+          "role": "blog-photo-06"
+        },
+        {
+          "alt": "Zubereitung eines Getränks an der MONOCHA-Theke",
+          "asset": "assets/blog/blog-tea-guide.webp",
+          "role": "blog-photo-07"
+        },
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        }
+      ]
+    },
+    {
+      "page": "Speisekarte",
+      "version": "V1",
+      "approved_filename": "de-speisekarte-redesign-v1.html",
+      "html": "html/de-speisekarte.html",
+      "implementation": "implementation/de-speisekarte.html",
+      "images": [
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        },
+        {
+          "alt": "Ein gedeckter Tisch mit Speisen und Getränken bei MONOCHA",
+          "asset": "assets/speisekarte/menu-table-hero.webp",
+          "role": "menu-table-hero"
+        },
+        {
+          "alt": "",
+          "asset": "assets/speisekarte/menu-group-01.webp",
+          "role": "menu-group-01"
+        },
+        {
+          "alt": "",
+          "asset": "assets/speisekarte/menu-group-02.webp",
+          "role": "menu-group-02"
+        },
+        {
+          "alt": "",
+          "asset": "assets/speisekarte/menu-group-03.webp",
+          "role": "menu-group-03"
+        },
+        {
+          "alt": "",
+          "asset": "assets/speisekarte/menu-group-04.webp",
+          "role": "menu-group-04"
+        },
+        {
+          "alt": "",
+          "asset": "assets/speisekarte/menu-group-05.webp",
+          "role": "menu-group-05"
+        },
+        {
+          "alt": "",
+          "asset": "assets/speisekarte/menu-group-06.webp",
+          "role": "menu-group-06"
+        },
+        {
+          "alt": "",
+          "asset": "assets/speisekarte/menu-group-07.webp",
+          "role": "menu-group-07"
+        },
+        {
+          "alt": "MONOCHA",
+          "asset": "assets/brand/monocha-logo.png",
+          "role": "monocha-logo"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/brand/monocha-logo.png",
+      "width": 146,
+      "height": 179,
+      "bytes": 10147,
+      "sha256": "9e1ed9e60a012cf2fed2720b7889b3b1a502815108d4a2d64f6f29ec47dd62a7"
+    },
+    {
+      "path": "assets/banh-mi/01-banh-mi-hero.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 201912,
+      "sha256": "18c53e18f525d88c3419119ec38e3483bf5619d316e1cf1112acf36400f0adfb"
+    },
+    {
+      "path": "assets/banh-mi/02-banh-mi-auf-dem-tisch.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 250492,
+      "sha256": "141b7f593c1060d35f4dfd9f73d048e2a88837ea8a8bc52e2ec0cf863b550884"
+    },
+    {
+      "path": "assets/banh-mi/02-banh-mi-auf-dem-tisch-720.webp",
+      "width": 720,
+      "height": 900,
+      "bytes": 67664,
+      "sha256": "b63b3a394ee659befec70761d4590334f4f27ab405d25a9e9dd51364e52d13ba"
+    },
+    {
+      "path": "assets/banh-mi/05-banh-mi-genuss.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 226620,
+      "sha256": "0985cf172fa9a22d6f4aaade488367d7c18b22b8091a98efcddf2c83ac2470f7"
+    },
+    {
+      "path": "assets/banh-mi/03-banh-mi-detail.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 242148,
+      "sha256": "96fd42b926119a3f316efb939c5182b23dc878e48f9a8ecfac90915917b976ba"
+    },
+    {
+      "path": "assets/matcha/matcha-hero.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 190050,
+      "sha256": "102425146697626a34a60d39f2b6f9ec383957d5e00049df4f53cbbb05a2f9f7"
+    },
+    {
+      "path": "assets/matcha/matcha-tiramisu.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 558826,
+      "sha256": "9034c5d3cf84e98e0475f4d79b424d510e5488d94467de216f8559f331ebcb17"
+    },
+    {
+      "path": "assets/matcha/matcha-biscoff-tiramisu.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 164668,
+      "sha256": "9ef860bbee1484213d48149eafce006432f39c9b6eaf5d10a720073c322d3e5c"
+    },
+    {
+      "path": "assets/kaffee/kaffee-hero.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 186436,
+      "sha256": "ebd7176eafcb7ee9d89849d8bcdf60be7d3ae87f3cd52dc4a940924507f6a1cb"
+    },
+    {
+      "path": "assets/kaffee/kaffee-aufgiessen.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 319786,
+      "sha256": "d77c26e551dcde1ba7c8f9e4363b796c7c083a148d0aa3bec8beac52a300221c"
+    },
+    {
+      "path": "assets/kaffee/kaffee-creme.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 240470,
+      "sha256": "5b4c1370eb11c3be733d4aa7a0562376df142688138202780c12a1c43ea7dc92"
+    },
+    {
+      "path": "assets/sushi/sushi-hero.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 225982,
+      "sha256": "c93620c9be40a0db952ddfb3ed51337d333be935d30dd0617d3e27c485fa943c"
+    },
+    {
+      "path": "assets/sushi/sushi-tisch.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 259754,
+      "sha256": "f416a9fba7a8ace7c964f493e59c56671d00d2ca16db87ed8930c3cde8be1218"
+    },
+    {
+      "path": "assets/sushi/sushi-poke.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 253570,
+      "sha256": "7ae37c28dcbc671a952bab7a5f3fa5e859b9bd196a4f6f7759b71fb30bcfac04"
+    },
+    {
+      "path": "assets/bubble-tea/bubble-fruit-tea-hero.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 155556,
+      "sha256": "dd8765d78aec6b3e36568e5af81e3f3b1045b8814750a6a69911eb8c28bc0a29"
+    },
+    {
+      "path": "assets/bubble-tea/bubble-tea-zubereitung.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 93918,
+      "sha256": "a2e72ba967dff33c393fb055e0cfe104540ba1643692f9572b067f70dc64c37f"
+    },
+    {
+      "path": "assets/bubble-tea/bubble-tea-mango.webp",
+      "width": 1440,
+      "height": 1800,
+      "bytes": 76646,
+      "sha256": "001ac7a2ed6245eaa63ec84ee02128bce467d9571bc98c622cde74692743f092"
+    },
+    {
+      "path": "assets/ueber-monocha/about-counter-hero.webp",
+      "width": 1467,
+      "height": 2200,
+      "bytes": 274008,
+      "sha256": "9881ae72a18f66b4abc2109d180254cc68044f265bcda9aead47701a221c528b"
+    },
+    {
+      "path": "assets/ueber-monocha/about-three-guests.webp",
+      "width": 1120,
+      "height": 1400,
+      "bytes": 106472,
+      "sha256": "6530ba802f083ff050dc3c2a31abf44a30a19c31cbdc9e03d3b312c171c6c91a"
+    },
+    {
+      "path": "assets/ueber-monocha/about-counter-preparation.webp",
+      "width": 1120,
+      "height": 1400,
+      "bytes": 116764,
+      "sha256": "354eba4395ac86843796e51e28b80166253d18b00c8a15d9be621db2d4e4dff7"
+    },
+    {
+      "path": "assets/blog/blog-hero.webp",
+      "width": 1467,
+      "height": 2200,
+      "bytes": 197780,
+      "sha256": "995c7fb7223fbc6e00e70270563ad36046b1e9a65864d6682b065ebb1e1fafd3"
+    },
+    {
+      "path": "assets/blog/blog-bubble-tea.webp",
+      "width": 1067,
+      "height": 1600,
+      "bytes": 139600,
+      "sha256": "328a84daa250acbbab07517c7425c7a15dd0f048221759321a7bb77090e2825d"
+    },
+    {
+      "path": "assets/blog/blog-matcha.webp",
+      "width": 1067,
+      "height": 1600,
+      "bytes": 132530,
+      "sha256": "07243dc4fcf0bf0dc8c6dc76773bd4582e2d2814e31521c71af5f5dae790d1b0"
+    },
+    {
+      "path": "assets/blog/blog-sushi.webp",
+      "width": 1067,
+      "height": 1600,
+      "bytes": 127762,
+      "sha256": "980765e7ecdd774bb29f34ef9c1ca77ef2005e8a0c1cdb1d457cd79ff608df82"
+    },
+    {
+      "path": "assets/blog/blog-kaffee.webp",
+      "width": 1067,
+      "height": 1600,
+      "bytes": 156498,
+      "sha256": "7e71f93d18e2c0e4108555ab5505e09149a4e8f008723df9725913df7c3ae5ab"
+    },
+    {
+      "path": "assets/blog/blog-drinks.webp",
+      "width": 1067,
+      "height": 1600,
+      "bytes": 109588,
+      "sha256": "663297c4b92005174f13614300db8875181a1a20659e1ca7ed9fef09c604bab3"
+    },
+    {
+      "path": "assets/blog/blog-tea-guide.webp",
+      "width": 1067,
+      "height": 1600,
+      "bytes": 143970,
+      "sha256": "8546c7307b95a7ecf395601b9e46c8f98a825f63903955e4108884f14c7d9c76"
+    },
+    {
+      "path": "assets/speisekarte/menu-table-hero.webp",
+      "width": 1200,
+      "height": 1500,
+      "bytes": 147870,
+      "sha256": "b409c94daa2ed0ff13888b09e094eb856532adf72a496a68df9b8c52980f64f2"
+    },
+    {
+      "path": "assets/speisekarte/menu-group-01.webp",
+      "width": 336,
+      "height": 420,
+      "bytes": 16470,
+      "sha256": "38f20dec2d208ce6bad766dac7f56d7ebf1dbdd3167345dad5fa30a2363730b1"
+    },
+    {
+      "path": "assets/speisekarte/menu-group-02.webp",
+      "width": 336,
+      "height": 420,
+      "bytes": 14584,
+      "sha256": "d603f40336fb0734607a2fa5320e88b762baf2faa73794e4263b5156c27c319b"
+    },
+    {
+      "path": "assets/speisekarte/menu-group-03.webp",
+      "width": 336,
+      "height": 420,
+      "bytes": 11710,
+      "sha256": "ee4e1786f5896f3b6f4f2f12087a42d66e66ca50313a2c638063ae2512f78c36"
+    },
+    {
+      "path": "assets/speisekarte/menu-group-04.webp",
+      "width": 336,
+      "height": 420,
+      "bytes": 20912,
+      "sha256": "44a2edf96cdfc8c1433bb5589d205d3c2bbd33a98afea6107377387866880964"
+    },
+    {
+      "path": "assets/speisekarte/menu-group-05.webp",
+      "width": 336,
+      "height": 420,
+      "bytes": 25740,
+      "sha256": "14cb46747c14e011658e9fef059c3c99196d8f31fd439bd35291c82364b1cae1"
+    },
+    {
+      "path": "assets/speisekarte/menu-group-06.webp",
+      "width": 336,
+      "height": 420,
+      "bytes": 13068,
+      "sha256": "c806191ea49c506defc0d1789cb2cf0f2cb47dafb51c9a20a20cfe3f679e6992"
+    },
+    {
+      "path": "assets/speisekarte/menu-group-07.webp",
+      "width": 336,
+      "height": 420,
+      "bytes": 15720,
+      "sha256": "0b6b700bfb15040f589fc41dd73e4c31c6c9af6d303ee9ee0e51122d22aba366"
+    }
+  ]
+}

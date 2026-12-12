@@ -66,4 +66,5 @@ Hiện ở thẻ 4:3 trong danh sách và ở đầu bài toàn màn hình. Dùn
 - Ảnh buổi chụp Fujifilm (DSCF…, thư mục "Chụp" trên Drive) lớn hơn 10 MB nên chưa lấy được qua connector; muốn dùng thì xuất bản JPEG nhỏ hơn rồi thay file.
 - Bộ 3 ảnh (khung 4:5, **1280 × 1600 px**, phần dưới bị thanh tối che) và ảnh cạnh chữ (4:3, **1600 × 1200 px**): theo mục `photos` và `feature` của từng danh mục trong `src/CategoryEditorial.tsx`.
 - `monocha-schloss-arkaden.jpg` là ảnh thật mặt tiền quán: **nên giữ ảnh thật**.
-- `monocha-schloss-arkaden.jpg` và `visit-map.jpg` (bản đồ tĩnh OpenStreetMap, 1200 × 700 px, ghim ở giữa, giữ dòng ghi công OSM ở góc phải dưới) nằm trong khối "So findest du uns" ở footer trang chủ (`src/HomeVisit.tsx`). Hai ô theo tỉ lệ 12:7.
+- Khối "So findest du uns" ở footer trang chủ (`src/HomeVisit.tsx`), hai ô tỉ lệ 12:7: ảnh quầy `public/redesign/ueber-monocha/about-counter-hero.webp` (từ 2026-12-12, trước đó là `monocha-schloss-arkaden.jpg`) và `visit-map.jpg` (bản đồ tĩnh OpenStreetMap, 1200 × 700 px, ghim ở giữa, giữ dòng ghi công OSM ở góc phải dưới).
+- Trang tiếng Đức thiết kế mới (Bubble Tea, Matcha, Sushi, Bánh Mì, Kaffee, Über uns, Blog, Speisekarte) lấy ảnh từ `public/redesign/<trang>/` theo `public/redesign/manifest.json`.

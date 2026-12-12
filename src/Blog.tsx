@@ -16,7 +16,7 @@ export function BlogIndex() {
     <section className="section" style={{ paddingTop: 0 }} aria-label={b.allPosts}><ul className="journal-grid">{blogPostsIn(useLang()).map(post => <li key={post.slug}><PostCard post={post} /></li>)}</ul></section>
     <section className="visit visit--inset" aria-labelledby="local-title">
       <div><h2 id="local-title" className="t-title">{b.centerTitle}</h2><div className="rte" style={{ marginTop: 24, lineHeight: 1.6 }}><p>{b.centerText}</p></div><div className="actions" style={{ marginTop: 28 }}><a className="btn" href="https://www.instagram.com/p/DKv-p5VoTsn/" target="_blank" rel="noreferrer">{b.toPost}</a></div></div>
-      <figure className="feature-img" style={{ aspectRatio: '3 / 2' }}><ResponsiveImage src="/images/monocha-schloss-arkaden.jpg" alt={b.centerAlt} width={1400} height={934} loading="lazy" sizes="(max-width: 1024px) 100vw, 45vw" /><figcaption className="sr-only">{b.centerCredit}</figcaption></figure>
+      <figure className="feature-img" style={{ aspectRatio: '3 / 2' }}><ResponsiveImage src="/redesign/ueber-monocha/about-counter-hero.webp" alt={b.centerAlt} width={1467} height={2200} loading="lazy" sizes="(max-width: 1024px) 100vw, 45vw" /></figure>
     </section>
   </>;
 }

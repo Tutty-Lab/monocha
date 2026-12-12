@@ -232,7 +232,7 @@ export function AboutEditorial() {
     </section>
     <section className="visit visit--inset" aria-labelledby="about-visit-title">
       <div><h2 id="about-visit-title" className="t-title">{a.visitTitle}</h2><dl className="visit__facts"><div><dt>{a.address}</dt><dd>Schloss Arkaden<br />Karlstraße 12<br />89518 Heidenheim an der Brenz</dd></div><div><dt>{a.hoursTitle}</dt><dd className="hours"><span>{a.days}</span><span>09:30 – 19:00</span><span>{a.sunday}</span><span>{a.closed}</span></dd></div></dl><div className="actions"><MapsCTA /><a className="btn btn--line" href="https://www.instagram.com/monocha.heidenheim/" target="_blank" rel="noopener noreferrer">Instagram</a></div></div>
-      <figure className="feature-img" style={{ aspectRatio: '3 / 2' }}><ResponsiveImage src="/images/monocha-schloss-arkaden.jpg" alt={a.visitAlt} width={1400} height={934} loading="lazy" sizes="(max-width: 1024px) 100vw, 45vw" /></figure>
+      <figure className="feature-img" style={{ aspectRatio: '3 / 2' }}><ResponsiveImage src="/redesign/ueber-monocha/about-counter-hero.webp" alt={a.visitAlt} width={1467} height={2200} loading="lazy" sizes="(max-width: 1024px) 100vw, 45vw" /></figure>
     </section>
   </>;
 }

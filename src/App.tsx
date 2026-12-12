@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import MenuPage from './MenuPage';
+import RedesignPage, { hasRedesign } from './RedesignPage';
 import MapsCTA from './MapsCTA';
 import HomeVisit from './HomeVisit';
 import MotionDirector from './MotionDirector';
@@ -186,9 +187,11 @@ export default function App({ path }: { path: string }) {
   const known = !(lang !== 'de' && isGermanOnly(base));
   const index = known ? categories.findIndex(c => c.href === base) : -1;
   const post = blogPosts.find(item => base === `/blog/${item.slug}/`);
-  const heroPage = base === '/' || index >= 0 || base === '/ueber-monocha/' || Boolean(post);
+  const redesigned = lang === 'de' && hasRedesign(base);
+  const heroPage = redesigned || base === '/' || index >= 0 || base === '/ueber-monocha/' || Boolean(post);
   const content = !known ? <NotFound />
     : base === '/' ? <HomeExperience />
+    : redesigned ? <RedesignPage base={base} />
     : base === '/speisekarte/' ? <MenuPage />
     : index >= 0 ? <CategoryPage index={index} />
     : base === '/ueber-monocha/' ? <About />

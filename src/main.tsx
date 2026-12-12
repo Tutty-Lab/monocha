@@ -12,3 +12,5 @@ document.documentElement.lang = splitPath(path).lang;
 const root = document.getElementById('root')!;
 if (root.children.length) hydrateRoot(root, <App path={path} />);
 else createRoot(root).render(<App path={path} />);
+
+import './redesign/pages.css';

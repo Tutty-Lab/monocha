@@ -1,4 +1,5 @@
 import React from 'react';
+import { parseHTML } from 'linkedom';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { renderToString } from 'react-dom/server';
 import { loadEnv } from 'vite';
@@ -31,23 +32,28 @@ for (const page of [...pages, notFoundPage]) {
   const { base, lang } = page;
   const posts = blogPostsIn(lang);
   const post = posts.find(item => base === `/blog/${item.slug}/`);
+  const markup = renderToString(<App path={page.path} />);
+  const { document } = parseHTML(markup);
+  const redesigned = document.querySelector('.redesign-page');
+  const currentHero = redesigned?.querySelector('img[fetchPriority="high"], img[fetchpriority="high"]')?.getAttribute('src');
+  const renderedFaq = redesigned ? [...redesigned.querySelectorAll('details.faq-item')].map(item => ({ question: item.querySelector('summary')?.textContent ?? '', answer: item.querySelector('.faq-a')?.textContent ?? '' })) : categoryFaqs[page.path];
   const imageFile = post?.image ?? heroes[base] ?? 'IMG_1830.jpg';
   const at = (path: string) => origin + localize(lang, path);
   const canonical = origin && !notFound ? `${origin}${page.path}` : undefined;
-  const imageUrl = origin ? `${origin}/images/${imageFile}` : undefined;
+  const imageUrl = origin ? `${origin}${currentHero ?? `/images/${imageFile}`}` : undefined;
   const meta = `${verification && page.path === '/' ? `<meta name="google-site-verification" content="${escape(verification)}">` : ''}<meta name="description" content="${escape(page.description)}"><meta name="robots" content="${notFound || !origin ? 'noindex, follow' : 'index, follow, max-image-preview:large'}"><meta property="og:title" content="${escape(page.title)}"><meta property="og:description" content="${escape(page.description)}"><meta property="og:type" content="${post ? 'article' : 'website'}"><meta property="og:locale" content="${ogLocales[lang]}">${isGermanOnly(base) || notFound ? '' : langs.filter(other => other !== lang).map(other => `<meta property="og:locale:alternate" content="${ogLocales[other]}">`).join('')}<meta property="og:site_name" content="MONOCHA"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(page.title)}"><meta name="twitter:description" content="${escape(page.description)}">${canonical ? `<link rel="canonical" href="${escape(canonical)}"><meta property="og:url" content="${escape(canonical)}"><meta property="og:image" content="${escape(imageUrl!)}"><meta property="og:image:alt" content="${escape(post?.alt ?? 'MONOCHA in Heidenheim')}"><meta name="twitter:image" content="${escape(imageUrl!)}">${alternates(base).map(link => `<link rel="alternate" hreflang="${link.hreflang}" href="${escape(link.href)}">`).join('')}` : ''}`;
   const schema = post ? { '@type':'BlogPosting', '@id':`${canonical}#article`, headline:post.title, description:post.description, image:imageUrl, mainEntityOfPage:canonical, inLanguage:lang, author:organization, publisher:organization } : { '@type':base === '/blog/' ? 'CollectionPage' : base === '/ueber-monocha/' ? 'AboutPage' : 'WebPage', '@id':canonical, name:page.title,description:page.description,url:canonical,inLanguage:lang,isPartOf:{'@id':`${origin}/#website`}, ...(base === '/blog/' ? {hasPart:posts.map(item=>({'@type':'BlogPosting',headline:item.title,url:at(`/blog/${item.slug}/`)}))} : {}) };
   const crumbItems = [{'@type':'ListItem',position:1,name:ui[lang].home,item:at('/')}, ...(post ? [{'@type':'ListItem',position:2,name:'Blog',item:at('/blog/')},{'@type':'ListItem',position:3,name:post.title,item:canonical}] : [{'@type':'ListItem',position:2,name:page.title,item:canonical}])];
   const graph: unknown[] = [schema];
   // The local FAQ sits above the footer on every page; only the homepage marks it up.
   if (base === '/' && !notFound) graph.push({'@type':'FAQPage','@id':`${canonical}#faq`,mainEntity:localFaq[lang].items.map(f=>({'@type':'Question',name:f.question,acceptedAnswer:{'@type':'Answer',text:f.answer}}))});
-  if (categoryFaqs[page.path]?.length) graph.push({'@type':'FAQPage','@id':`${canonical}#faq`,mainEntity:categoryFaqs[page.path].map(f=>({'@type':'Question',name:f.question,acceptedAnswer:{'@type':'Answer',text:f.answer}}))});
+  if (renderedFaq?.length) graph.push({'@type':'FAQPage','@id':`${canonical}#faq`,mainEntity:renderedFaq.map(f=>({'@type':'Question',name:f.question,acceptedAnswer:{'@type':'Answer',text:f.answer}}))});
   if (base === '/') graph.push(organization, {'@type':['CafeOrCoffeeShop','Restaurant'],'@id':`${origin}/#restaurant`,name:'MONOCHA',url:at('/'),image:`${origin}/images/home/04-features/03-auszeit.jpg`,servesCuisine:['Bubble Tea','Matcha','Sushi','Kaffee','Asiatisch'],priceRange:'€',hasMenu:at('/speisekarte/'),address:{'@type':'PostalAddress',streetAddress:'Karlstraße 12 (Schloss Arkaden)',postalCode:'89518',addressLocality:'Heidenheim an der Brenz',addressCountry:'DE'},openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'09:30',closes:'19:00'}],hasMap:'https://www.google.com/maps/search/?api=1&query=MONOCHA%20Karlstra%C3%9Fe%2012%20Heidenheim',sameAs:['https://www.instagram.com/monocha.heidenheim/'],parentOrganization:{'@id':`${origin}/#organization`}}, {'@type':'WebSite','@id':`${origin}/#website`,url:origin+'/',name:'MONOCHA',inLanguage:langs,publisher:{'@id':`${origin}/#organization`}});
   if (post || ['/bubble-tea/','/matcha/','/sushi/','/banh-mi/','/kaffee/'].includes(base)) graph.push({'@type':'BreadcrumbList',itemListElement:crumbItems});
   const structuredData = canonical ? `<script type="application/ld+json">${json({'@context':'https://schema.org','@graph':graph})}</script>` : '';
   const hero = post?.image ?? heroes[base];
-  const preload = hero ? `<link rel="preload" as="image" href="/images/${hero}" imagesrcset="${imageWidths(hero).map(width=>`/images/responsive/${hero.slice(0,-4)}-${width}.webp ${width}w`).join(', ')}" imagesizes="${base === '/' ? homeHeroSizes : '100vw'}" fetchpriority="high">` : '';
-  const html = template.replace('<html lang="de">', `<html lang="${lang}">`).replace('<title>MONOCHA</title>', `<title>${escape(page.title)}</title>`).replace('<!--seo-->', meta + structuredData + preload).replace('<!--app-->', renderToString(<App path={page.path} />));
+  const preload = currentHero ? `<link rel="preload" as="image" href="${escape(currentHero)}" fetchpriority="high">` : hero ? `<link rel="preload" as="image" href="/images/${hero}" imagesrcset="${imageWidths(hero).map(width=>`/images/responsive/${hero.slice(0,-4)}-${width}.webp ${width}w`).join(', ')}" imagesizes="${base === '/' ? homeHeroSizes : '100vw'}" fetchpriority="high">` : '';
+  const html = template.replace('<html lang="de">', `<html lang="${lang}">`).replace('<title>MONOCHA</title>', `<title>${escape(page.title)}</title>`).replace('<!--seo-->', meta + structuredData + preload).replace('<!--app-->', markup);
   const directory = `dist${page.path}`;
   await mkdir(directory, { recursive: true });
   await writeFile(notFound ? 'dist/404.html' : `${directory}index.html`, html);

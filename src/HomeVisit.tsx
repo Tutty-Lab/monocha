@@ -29,7 +29,7 @@ function VisitMap() {
   </div>;
 }
 
-/** Home only, in the footer under the FAQ: the real shopfront photo beside the map. */
+/** Home only, in the footer under the FAQ: the approved counter photo beside the map. */
 export default function HomeVisit() {
   const t = useUI();
   return <section className="footer-visit" aria-labelledby="visit-title">
@@ -38,7 +38,7 @@ export default function HomeVisit() {
       <p>Schloss Arkaden · Karlstraße 12 · 89518 Heidenheim an der Brenz</p>
     </div>
     <div className="footer-visit__grid">
-      <figure className="visit-tile"><ResponsiveImage src="/images/monocha-schloss-arkaden.jpg" alt={t.visit.shopAlt} width={1400} height={934} loading="lazy" sizes="(max-width: 760px) 100vw, 50vw" /></figure>
+      <figure className="visit-tile"><ResponsiveImage src="/redesign/ueber-monocha/about-counter-hero.webp" alt={t.visit.shopAlt} width={1467} height={2200} loading="lazy" sizes="(max-width: 760px) 100vw, 50vw" /></figure>
       <VisitMap />
     </div>
     <p className="footer-visit__note">{t.visit.mapNote}<a href="/datenschutz/" hrefLang="de">{t.cookieLink}</a>.</p>
