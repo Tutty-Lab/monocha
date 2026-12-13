@@ -16,9 +16,9 @@ export const menuPhotos:Record<string,{image:string;alt:string;position?:string}
   matcha:{image:'IMG_1720.jpg',alt:'Zwei grüne Matcha-Drinks nebeneinander',position:'50% 62%'},
   winter:{image:'menu-foto-winter.jpg',alt:'Biscoff Latte mit Keks und Karamell',position:'50% 45%'},
   latte:{image:'menu-foto-latte.jpg',alt:'Taro Matcha Cream in Lila und Grün',position:'50% 74%'},
-  sushi:{image:'IMG_1832.jpg',alt:'Maki und Inside-Out-Rollen auf dem Holzbrett',position:'50% 62%'},
+  sushi:{image:'IMG_1832.jpg',alt:'Lachs-Maki auf dem Holzbrett, dahinter MONOCHA-Becher',position:'50% 62%'},
   bowls:{image:'IMG_1820.jpg',alt:'Poke-Bowl mit Salat und Gemüse',position:'50% 60%'},
-  kaffee:{image:'IMG_1674.jpg',alt:'Milch wird in den Kaffee gegossen',position:'50% 55%'},
+  kaffee:{image:'IMG_1674.jpg',alt:'Kaffee wird über Milch und Eis gegossen',position:'50% 55%'},
   'banh-mi':{image:'IMG_1639.jpg',alt:'Zwei Bánh Mì auf dem Holzbrett',position:'50% 50%'},
   extras:{image:'menu-foto-extras.jpg',alt:'Milk Tea mit vielen Tapioka-Perlen',position:'50% 55%'},
 };

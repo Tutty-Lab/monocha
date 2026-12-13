@@ -3,7 +3,8 @@ import { instagramUrl } from './categories';
 import { Instagram } from './icons';
 import { useUI } from './content/ui';
 
-const KEY = 'monocha-consent-v1';
+// v2: the notice now covers Google Ads, so choices made under the old text are asked again.
+const KEY = 'monocha-consent-v2';
 export type Consent = 'all' | 'necessary';
 
 export function readConsent(): Consent | null {
@@ -22,7 +23,7 @@ export default function CookieBanner() {
     return () => window.removeEventListener('monocha:cookie-settings', reopen);
   }, []);
   const choose = (value: Consent) => {
-    try { localStorage.setItem(KEY, value); } catch { /* storage blocked: banner shows again next visit */ }
+    try { localStorage.setItem(KEY, value); localStorage.removeItem('monocha-consent-v1'); } catch { /* storage blocked: banner shows again next visit */ }
     window.dispatchEvent(new CustomEvent('monocha:consent', { detail: value }));
     setOpen(false);
   };

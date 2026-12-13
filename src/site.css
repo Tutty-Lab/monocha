@@ -573,3 +573,23 @@ html:not(.past-fold) .maps-cta-floating, html:not(.past-fold) .ig-floating { opa
 .legal-page { overflow-wrap:anywhere; hyphens:auto; }
 .split__copy > .btn { max-width:100%; white-space:normal; text-align:center; line-height:1.2; }
 .faq-q { overflow-wrap:anywhere; }
+
+/* Phones: every button and jump link is comfortable to tap (44px). */
+@media (max-width: 760px) {
+  .btn { min-height: 44px; }
+  .header-cta { height: 44px; }
+  .toc { gap: 0; }
+  .toc a { padding: 10px 0; }
+  .site-footer button { min-height: 44px; }
+}
+
+/* Phones, EN/VI pages and blog posts: photo on top, text on petrol below (as on the German pages),
+   so headings never sit on the cup logos. */
+@media (max-width: 760px) {
+  .page-hero { --hero-photo: clamp(300px, 85vw, 540px); flex-direction: column; align-items: stretch; min-height: 0; padding: var(--header-h) 0 calc(var(--round) + 36px); background: var(--petrol-2); }
+  .page-hero > img { position: relative; inset: auto; z-index: 0; flex: none; height: var(--hero-photo); }
+  .page-hero::before { inset: var(--header-h) 0 auto; z-index: 1; height: var(--hero-photo); background: linear-gradient(0deg, var(--petrol-2), transparent 35%); }
+  .page-hero__body { position: relative; z-index: 2; padding: 16px var(--gutter) 0; }
+  /* One floating button only: two of them covered the price column. Instagram stays in hero and footer. */
+  .ig-floating { display: none; }
+}

@@ -30,14 +30,14 @@ const stories: Editorial[] = [
     galleryHeading: 'Dein Bubble Tea, deine Toppings',
     galleryCopy: 'Brown Sugar Tapioka, Cream Cheese, Litchi Jelly oder Popping Boba mit Erdbeere, Mango, Maracuja und Wassermelone: Jedes Topping kostet 0,50 € extra. Statt Kuhmilch geht auch Soja- oder Mandelmilch.',
     photos: [
-      { image: 'pour-cinematic.jpg', alt: 'Ein Bubble Tea wird hinter der Theke gemischt', caption: 'Frisch gemischt' },
-      { image: 'counter-cheers-lav.jpg', alt: 'Fruchtsirup wird für einen Bubble Tea eingegossen', caption: 'Schicht für Schicht gemischt' },
-      { image: 'fresh-brown-sugar-lav.jpg', alt: 'Die Bubble-Tea-Theke bei MONOCHA', caption: 'Unsere Bubble-Tea-Bar' },
+      { image: 'pour-cinematic.jpg', alt: 'Fruit Tea wird in einen MONOCHA Becher gegossen', caption: 'Frisch gemischt' },
+      { image: 'fresh-mango-lav.jpg', alt: 'Matcha Mango im MONOCHA Becher mit Schichten aus Mango, Milch und Matcha', caption: 'Schicht für Schicht gemischt' },
+      { image: 'fresh-brown-sugar-lav.jpg', alt: 'Brown Sugar Milk Tea mit Tapioka-Perlen im MONOCHA Becher', caption: 'Brown Sugar Milk Tea' },
     ],
     feature: {
       heading: 'Milk Tea oder Fruit Tea?',
       paragraphs: ['Cremig mit Milch und schwarzem, Jasmin- oder Oolong-Tee, oder leicht und fruchtig als Eistee: Beides gibt es bei MONOCHA mit Perlen, Jelly oder Popping Boba.', 'Unsicher? Unser Team empfiehlt dir gern einen Favoriten, zum Beispiel Brown Sugar Milk Tea für den Einstieg.'],
-      photo: { image: 'fresh-mango-lav.jpg', alt: 'Drei Fruit Teas in MONOCHA Bechern', caption: 'Fruit Tea: Erdbeer, Litschi, Mango' },
+      photo: { image: 'counter-cheers-lav.jpg', alt: 'Drei Hände stoßen mit Fruit Teas in MONOCHA Bechern an', caption: 'Fruit Tea mit Beeren und Mango' },
     },
     questions: [
       { question: 'Was ist Bubble Tea?', answer: 'Ein Tee-Getränk aus Taiwan: Tee mit Milch oder Frucht, Eis und Toppings wie Tapioka-Perlen, Jelly oder Popping Boba. Getrunken wird er mit einem breiten Strohhalm.' },
@@ -53,9 +53,9 @@ const stories: Editorial[] = [
     galleryHeading: 'Aufgeschlagen, geschichtet, serviert',
     galleryCopy: 'Erst das Eis, dann Milch und Frucht, zum Schluss der frisch aufgeschlagene Matcha: So entstehen die grünen Schichten, die du von unseren Bechern kennst.',
     photos: [
-      { image: 'tea-pour.jpg', alt: 'Matcha wird mit dem Besen aufgeschlagen', caption: 'Frisch aufgeschlagen' },
+      { image: 'tea-pour.jpg', alt: 'Matcha wird mit einem elektrischen Milchaufschäumer aufgeschlagen', caption: 'Frisch aufgeschlagen' },
       { image: 'matcha-duo-lav.jpg', alt: 'Zwei Matcha-Getränke mit Creme und Keks', caption: 'Matcha mit Topping' },
-      { image: 'winter-matcha.jpg', alt: 'Matcha wird für ein Getränk vorbereitet', caption: 'Schicht für Schicht' },
+      { image: 'winter-matcha.jpg', alt: 'Ein Glas wird für ein Matcha-Getränk vorbereitet, daneben Löffelbiskuits', caption: 'Schicht für Schicht' },
     ],
     feature: {
       heading: 'Matcha und Bubble Tea zusammen',
@@ -97,7 +97,7 @@ const stories: Editorial[] = [
     galleryCopy: '„Bánh mì“ heißt auf Vietnamesisch zunächst Brot. Gemeint ist meist das belegte Baguette, das während der französischen Kolonialzeit nach Vietnam kam und dort mit eigenen Zutaten weiterentwickelt wurde.',
     photos: [
       { image: 'banhmi-duo-lav.jpg', alt: 'Zwei belegte Baguettes auf einem hellen Tisch', caption: 'Das Baguette als Anfang' },
-      { image: 'sig-banh-mi.jpg', alt: 'Bánh Mì aus der Nähe', caption: 'Füllung und Kräuter' },
+      { image: 'sig-banh-mi.jpg', alt: 'Bánh Mì neben einem Fruit Tea im MONOCHA Becher auf einem Holzbrett', caption: 'Füllung und Kräuter' },
       { image: 'banhmi-hands-lav.jpg', alt: 'Ein belegtes Baguette wird über einem zweiten gehalten', caption: 'Brot und Füllung zusammen' },
     ],
     feature: {

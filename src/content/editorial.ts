@@ -35,7 +35,7 @@ const deAbout: AboutText = {
   categoriesTitle: 'Das ist MONOCHA',
   introTitle: 'Nicht auf eine Sache festgelegt',
   introText: ['Manche Besuche beginnen mit einem Getränk. Andere mit Hunger. Bei MONOCHA kannst du beides entdecken: Bubble Tea und Matcha auf der einen, Sushi und Poke-Bowls auf der anderen Seite.', 'Die Kategorien geben dir Orientierung; am Tisch gehören sie zusammen. Ein kurzer Halt zwischen zwei Erledigungen, etwas zu essen am Mittag oder ein Treffen mit jemandem, den du länger nicht gesehen hast: Komm so, wie dein Tag gerade ist.'],
-  pairPhotos: [{ alt: 'Gäste an der MONOCHA Theke', caption: 'Im Gespräch an der Theke' }, { alt: 'Gäste essen an einem Tisch bei MONOCHA', caption: 'Zu Gast in Heidenheim' }],
+  pairPhotos: [{ alt: 'Gäste an der MONOCHA Theke', caption: 'Im Gespräch an der Theke' }, { alt: 'Gäste mit Getränken an einem Tisch bei MONOCHA', caption: 'Zu Gast in Heidenheim' }],
   pairTitle: 'Komm vorbei, ganz ohne Anlass',
   pairText: 'Manchmal reicht die Frage, worauf du gerade Lust hast. Ein vertrauter Favorit oder etwas, das du noch nicht probiert hast. Gemeinsam essen heißt dabei nicht, dass alle dasselbe wählen müssen.',
   carePhoto: { alt: 'Ein Mitarbeiter hinter der MONOCHA Theke', caption: 'Der Alltag hinter der Theke' },
@@ -62,14 +62,14 @@ const en: EditorialText = {
       galleryHeading: 'Your bubble tea, your toppings',
       galleryCopy: 'Brown sugar tapioca, cream cheese, lychee jelly or popping boba in strawberry, mango, passion fruit and watermelon: every topping is €0.50 extra. Instead of cow’s milk you can have soy or almond milk.',
       photos: [
-        { alt: 'A bubble tea being mixed behind the counter', caption: 'Freshly mixed' },
-        { alt: 'Fruit syrup being poured for a bubble tea', caption: 'Mixed layer by layer' },
-        { alt: 'The bubble tea counter at MONOCHA', caption: 'Our bubble tea bar' },
+        { alt: 'Fruit tea being poured into a MONOCHA cup', caption: 'Freshly mixed' },
+        { alt: 'Mango matcha in a MONOCHA cup with layers of mango, milk and matcha', caption: 'Mixed layer by layer' },
+        { alt: 'Brown sugar milk tea with tapioca pearls in a MONOCHA cup', caption: 'Brown Sugar Milk Tea' },
       ],
       feature: {
         heading: 'Milk tea or fruit tea?',
         paragraphs: ['Creamy with milk and black, jasmine or oolong tea, or light and fruity as an iced tea: at MONOCHA you get both with pearls, jelly or popping boba.', 'Not sure? Our team is happy to recommend a favourite, such as brown sugar milk tea for your first cup.'],
-        photo: { alt: 'Three fruit teas in MONOCHA cups', caption: 'Fruit tea: strawberry, lychee, mango' },
+        photo: { alt: 'Three hands raising fruit teas in MONOCHA cups', caption: 'Fruit tea with berries and mango' },
       },
       questions: [
         { question: 'What is bubble tea?', answer: 'A tea drink from Taiwan: tea with milk or fruit, ice and toppings such as tapioca pearls, jelly or popping boba. You drink it through a wide straw.' },
@@ -85,9 +85,9 @@ const en: EditorialText = {
       galleryHeading: 'Whisked, layered, served',
       galleryCopy: 'First the ice, then milk and fruit, and the freshly whisked matcha last: that is how the green layers you know from our cups come about.',
       photos: [
-        { alt: 'Matcha being whisked with a bamboo whisk', caption: 'Freshly whisked' },
+        { alt: 'Matcha being whisked with an electric frother', caption: 'Freshly whisked' },
         { alt: 'Two matcha drinks with cream and a biscuit', caption: 'Matcha with topping' },
-        { alt: 'Matcha being prepared for a drink', caption: 'Layer by layer' },
+        { alt: 'A glass being prepared for a matcha drink, ladyfingers beside it', caption: 'Layer by layer' },
       ],
       feature: {
         heading: 'Matcha and bubble tea together',
@@ -129,7 +129,7 @@ const en: EditorialText = {
       galleryCopy: 'In Vietnamese, “bánh mì” simply means bread. It usually refers to the filled baguette that came to Vietnam during the French colonial period and was developed there with local ingredients.',
       photos: [
         { alt: 'Two filled baguettes on a light table', caption: 'It starts with the baguette' },
-        { alt: 'Bánh mì close up', caption: 'Filling and herbs' },
+        { alt: 'Bánh mì next to a fruit tea in a MONOCHA cup on a wooden board', caption: 'Filling and herbs' },
         { alt: 'A filled baguette held above a second one', caption: 'Bread and filling together' },
       ],
       feature: {
@@ -185,7 +185,7 @@ const en: EditorialText = {
     categoriesTitle: 'This is MONOCHA',
     introTitle: 'Not tied to one thing',
     introText: ['Some visits start with a drink. Others with hunger. At MONOCHA you can discover both: bubble tea and matcha on one side, sushi and poke bowls on the other.', 'The categories help you find your way; at the table they belong together. A quick stop between two errands, something to eat at lunchtime or meeting someone you have not seen for a while: come as your day happens to be.'],
-    pairPhotos: [{ alt: 'Guests at the MONOCHA counter', caption: 'Chatting at the counter' }, { alt: 'Guests eating at a table at MONOCHA', caption: 'Out in Heidenheim' }],
+    pairPhotos: [{ alt: 'Guests at the MONOCHA counter', caption: 'Chatting at the counter' }, { alt: 'Guests with drinks at a table at MONOCHA', caption: 'Out in Heidenheim' }],
     pairTitle: 'Drop by, no reason needed',
     pairText: 'Sometimes the only question is what you feel like right now. A familiar favourite or something you have not tried yet. Eating together does not mean everyone has to choose the same thing.',
     carePhoto: { alt: 'A team member behind the MONOCHA counter', caption: 'Everyday life behind the counter' },
@@ -213,14 +213,14 @@ const vi: EditorialText = {
       galleryHeading: 'Bubble tea của bạn, topping của bạn',
       galleryCopy: 'Trân châu đường đen, kem phô mai, thạch vải hay boba nổ vị dâu, xoài, chanh dây và dưa hấu: mỗi topping thêm 0,50 €. Thay sữa bò, bạn có thể chọn sữa đậu nành hoặc sữa hạnh nhân.',
       photos: [
-        { alt: 'Một ly bubble tea đang được pha tại quầy', caption: 'Pha tươi tại chỗ' },
-        { alt: 'Siro trái cây được rót vào ly bubble tea', caption: 'Từng lớp một' },
-        { alt: 'Quầy bubble tea của MONOCHA', caption: 'Quầy bubble tea của chúng tôi' },
+        { alt: 'Trà trái cây được rót vào ly MONOCHA', caption: 'Pha tươi tại chỗ' },
+        { alt: 'Matcha xoài trong ly MONOCHA với các lớp xoài, sữa và matcha', caption: 'Từng lớp một' },
+        { alt: 'Trà sữa đường đen với trân châu trong ly MONOCHA', caption: 'Trà sữa Brown Sugar' },
       ],
       feature: {
         heading: 'Trà sữa hay trà trái cây?',
         paragraphs: ['Béo ngậy với sữa và trà đen, trà nhài hay ô long, hoặc nhẹ nhàng, thanh mát như trà trái cây: ở MONOCHA, loại nào cũng có thể thêm trân châu, thạch hay boba nổ.', 'Chưa biết chọn gì? Đội ngũ của chúng tôi sẵn lòng gợi ý, ví dụ trà sữa Brown Sugar cho lần đầu.'],
-        photo: { alt: 'Ba ly trà trái cây MONOCHA', caption: 'Trà trái cây: dâu, vải, xoài' },
+        photo: { alt: 'Ba bàn tay nâng ly trà trái cây MONOCHA', caption: 'Trà trái cây vị dâu rừng và xoài' },
       },
       questions: [
         { question: 'Bubble tea là gì?', answer: 'Một thức uống từ Đài Loan: trà pha với sữa hoặc trái cây, thêm đá và topping như trân châu, thạch hay boba nổ, uống bằng ống hút to.' },
@@ -236,9 +236,9 @@ const vi: EditorialText = {
       galleryHeading: 'Đánh tươi, xếp lớp, phục vụ',
       galleryCopy: 'Đầu tiên là đá, sau đó đến sữa và trái cây, cuối cùng là matcha vừa đánh: đó là cách tạo nên những lớp xanh quen thuộc trên ly của chúng tôi.',
       photos: [
-        { alt: 'Matcha được đánh bằng chổi tre', caption: 'Đánh tươi' },
+        { alt: 'Matcha được đánh bằng máy đánh cầm tay', caption: 'Đánh tươi' },
         { alt: 'Hai ly matcha với kem và bánh quy', caption: 'Matcha kèm topping' },
-        { alt: 'Matcha đang được chuẩn bị cho một ly nước', caption: 'Từng lớp một' },
+        { alt: 'Chuẩn bị ly cho món matcha, bên cạnh là bánh sâm panh', caption: 'Từng lớp một' },
       ],
       feature: {
         heading: 'Matcha kết hợp bubble tea',
@@ -280,7 +280,7 @@ const vi: EditorialText = {
       galleryCopy: 'Trong tiếng Việt, “bánh mì” trước hết chỉ là bánh làm từ bột mì. Nhưng thường người ta muốn nói đến ổ bánh mì kẹp, xuất hiện ở Việt Nam thời Pháp thuộc và được người Việt phát triển với nguyên liệu của riêng mình.',
       photos: [
         { alt: 'Hai ổ bánh mì kẹp trên bàn sáng màu', caption: 'Bắt đầu từ ổ bánh' },
-        { alt: 'Cận cảnh ổ bánh mì', caption: 'Nhân và rau thơm' },
+        { alt: 'Bánh mì bên cạnh ly trà trái cây MONOCHA trên thớt gỗ', caption: 'Nhân và rau thơm' },
         { alt: 'Một ổ bánh mì được cầm phía trên một ổ khác', caption: 'Vỏ bánh và nhân cùng nhau' },
       ],
       feature: {
@@ -336,7 +336,7 @@ const vi: EditorialText = {
     categoriesTitle: 'Đây là MONOCHA',
     introTitle: 'Không gói gọn trong một món',
     introText: ['Có lần ghé quán bắt đầu bằng một ly nước. Có lần lại vì đói bụng. Ở MONOCHA bạn có cả hai: một bên là bubble tea và matcha, bên kia là sushi và poke bowl.', 'Các danh mục giúp bạn dễ chọn; còn trên bàn, chúng thuộc về nhau. Một chặng dừng ngắn giữa hai việc cần làm, bữa trưa hay một buổi gặp lại người lâu rồi chưa thấy: cứ đến như ngày hôm nay của bạn.'],
-    pairPhotos: [{ alt: 'Khách tại quầy MONOCHA', caption: 'Trò chuyện bên quầy' }, { alt: 'Khách đang ăn tại bàn ở MONOCHA', caption: 'Ghé chơi ở Heidenheim' }],
+    pairPhotos: [{ alt: 'Khách tại quầy MONOCHA', caption: 'Trò chuyện bên quầy' }, { alt: 'Khách cầm đồ uống ngồi tại bàn ở MONOCHA', caption: 'Ghé chơi ở Heidenheim' }],
     pairTitle: 'Cứ ghé qua, chẳng cần lý do',
     pairText: 'Đôi khi chỉ cần hỏi lúc này bạn thèm gì. Một món quen hay một món chưa thử bao giờ. Ăn cùng nhau đâu có nghĩa là ai cũng phải gọi giống nhau.',
     carePhoto: { alt: 'Một nhân viên đứng sau quầy MONOCHA', caption: 'Một ngày sau quầy' },

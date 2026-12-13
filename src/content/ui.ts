@@ -39,7 +39,7 @@ const de = {
   more: 'Und sonst?',
   cookieLabel: 'Cookie-Hinweis',
   cookieTitle: 'Cookies & Datenschutz',
-  cookieText: 'Wir verwenden nur technisch notwendige Speicherung, um deine Auswahl zu merken. Analyse- oder Werbe-Cookies setzen wir nicht. Mehr in der ',
+  cookieText: 'Mit „Alle akzeptieren“ erlaubst du Google Ads, mit Cookies zu messen, ob unsere Anzeigen zu Klicks auf „Route planen“ führen, und Google Maps zu laden. Dabei gehen Daten wie deine IP-Adresse an Google. Mit „Nur notwendige“ speichern wir nur deine Auswahl. Du kannst sie jederzeit unten auf der Seite unter „Cookie-Einstellungen“ ändern. Mehr in der ',
   cookieLink: 'Datenschutzerklärung',
   visit: {
     title: 'So findest du uns',
@@ -158,7 +158,7 @@ const en: UI = {
   more: 'What else?',
   cookieLabel: 'Cookie notice',
   cookieTitle: 'Cookies & privacy',
-  cookieText: 'We only use technically necessary storage to remember your choice. We do not set any analytics or advertising cookies. More in our ',
+  cookieText: 'If you choose “Accept all”, Google Ads may use cookies to measure whether our ads lead to clicks on our directions links, and Google Maps may load. Data such as your IP address is then sent to Google. Otherwise we only store your choice. You can change it any time under “Cookie settings” at the bottom of the page. More in our ',
   cookieLink: 'privacy policy (in German)',
   visit: {
     title: 'How to find us',
@@ -276,7 +276,7 @@ const vi: UI = {
   more: 'Khám phá thêm',
   cookieLabel: 'Thông báo cookie',
   cookieTitle: 'Cookie & quyền riêng tư',
-  cookieText: 'Chúng tôi chỉ lưu những gì cần thiết về mặt kỹ thuật để ghi nhớ lựa chọn của bạn, không dùng cookie phân tích hay quảng cáo. Xem thêm trong ',
+  cookieText: 'Nếu bạn chọn “Chấp nhận tất cả”, Google Ads được dùng cookie để đo xem quảng cáo có dẫn đến lượt bấm xem chỉ đường hay không, và Google Maps được tải. Khi đó dữ liệu như địa chỉ IP của bạn sẽ được gửi tới Google. Nếu không, chúng tôi chỉ lưu lựa chọn của bạn. Bạn có thể đổi bất cứ lúc nào ở mục “Cài đặt cookie” cuối trang. Xem thêm trong ',
   cookieLink: 'chính sách bảo mật (tiếng Đức)',
   visit: {
     title: 'Đường đến MONOCHA',
