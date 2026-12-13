@@ -113,3 +113,19 @@
 }
 /* Long German words must wrap inside narrow editorial columns. */
 .redesign-page :is(h1,h2,h3) { overflow-wrap:anywhere; hyphens:auto; }
+/* Text rhythm: headings, paragraphs and buttons never touch. */
+.redesign-page :is(h2,h3) + p { margin-top:16px; }
+.redesign-page p + p:not(.bm-kicker,.sk-size,.sk-lead,.bm-hero-lead) { margin-top:1em; }
+.redesign-page p + .btn { margin-top:24px; }
+.redesign-page .sk-size { margin-top:10px; color:var(--ink-soft); }
+.redesign-page .sk-group-heading + p { margin-bottom:12px; }
+.redesign-page .blog-read { display:inline-flex; align-items:center; }
+.redesign-page .about-hours { margin-top:24px; }
+/* Desktop: darken the left side so white text stays readable on cups, logos and faces. */
+@media(min-width:761px) {
+  .redesign-page :is(.bm-hero-photo,.blog-hero-image,.sk-hero>figure)::after { background:linear-gradient(180deg,#0009,transparent 24%),linear-gradient(90deg,#0c2226f2 8%,#0c2226b3 34%,transparent 66%),linear-gradient(0deg,#0007,transparent 40%); }
+}
+.redesign-page .blog-section-head h2 { margin-bottom:16px; }
+.redesign-page .bm-hero + .bm-story { position:relative; margin-top:calc(-1 * var(--round)); border-radius:var(--round) var(--round) 0 0; background:var(--cream); }
+.redesign-page .sk-breadcrumb { gap:8px; }
+@media(max-width:760px) { .redesign-page .blog-hero h1 br { display:none; } }

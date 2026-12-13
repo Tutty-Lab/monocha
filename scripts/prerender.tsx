@@ -52,7 +52,7 @@ for (const page of [...pages, notFoundPage]) {
   if (post || ['/bubble-tea/','/matcha/','/sushi/','/banh-mi/','/kaffee/'].includes(base)) graph.push({'@type':'BreadcrumbList',itemListElement:crumbItems});
   const structuredData = canonical ? `<script type="application/ld+json">${json({'@context':'https://schema.org','@graph':graph})}</script>` : '';
   const hero = post?.image ?? heroes[base];
-  const preload = currentHero ? `<link rel="preload" as="image" href="${escape(currentHero)}" fetchpriority="high">` : hero ? `<link rel="preload" as="image" href="/images/${hero}" imagesrcset="${imageWidths(hero).map(width=>`/images/responsive/${hero.slice(0,-4)}-${width}.webp ${width}w`).join(', ')}" imagesizes="${base === '/' ? homeHeroSizes : '100vw'}" fetchpriority="high">` : '';
+  const preload = currentHero ? `<link rel="preload" as="image" href="${escape(currentHero)}" fetchpriority="high">` : hero ? `<link rel="preload" as="image" href="/images/${hero}" imagesrcset="${imageWidths(hero).map(width=>`/images/responsive/${hero.slice(0,-4)}-${width}.webp ${width}w`).join(', ')}" imagesizes="${base === '/' ? homeHeroSizes : '(max-width: 1024px) 100vw, 50vw'}" fetchpriority="high">` : '';
   const html = template.replace('<html lang="de">', `<html lang="${lang}">`).replace('<title>MONOCHA</title>', `<title>${escape(page.title)}</title>`).replace('<!--seo-->', meta + structuredData + preload).replace('<!--app-->', markup);
   const directory = `dist${page.path}`;
   await mkdir(directory, { recursive: true });

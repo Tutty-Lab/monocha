@@ -12,7 +12,7 @@ export function Crumbs({ items }: { items: Crumb[] }) {
 /** Full-bleed photo with title in the lower left, followed by a rounded sheet. */
 export function PageHero({ image, alt, crumbs, children }: { image: string; alt: string; crumbs?: Crumb[]; children: React.ReactNode }) {
   return <section className="page-hero">
-    <ResponsiveImage src={`/images/${image}`} alt={alt} width={2400} height={1350} loading="eager" fetchPriority="high" sizes="100vw" />
+    <ResponsiveImage src={`/images/${image}`} alt={alt} width={2400} height={1350} loading="eager" fetchPriority="high" sizes="(max-width: 1024px) 100vw, 50vw" />
     <div className="page-hero__body">{crumbs && <Crumbs items={crumbs} />}{children}</div>
   </section>;
 }

@@ -1311,7 +1311,7 @@
                                 "tag": "h3",
                                 "props": {},
                                 "children": [
-                                  "Tiraminsu Matcha"
+                                  "Tiramisu Matcha"
                                 ]
                               },
                               {
@@ -2232,7 +2232,7 @@
                                 "tag": "h3",
                                 "props": {},
                                 "children": [
-                                  "Tiraminsu Kaffee"
+                                  "Tiramisu Kaffee"
                                 ]
                               }
                             ]
@@ -6731,7 +6731,7 @@
                       "Startseite"
                     ]
                   },
-                  " / Speisekarte"
+                  "/ \u00a0Speisekarte"
                 ]
               },
               {
@@ -8761,7 +8761,7 @@
                         "tag": "div",
                         "props": {
                           "className": "sk-row",
-                          "data-search": "Golden Winter Tiraminsu Matcha "
+                          "data-search": "Golden Winter Tiramisu Matcha "
                         },
                         "children": [
                           {
@@ -8772,7 +8772,7 @@
                                 "tag": "span",
                                 "props": {},
                                 "children": [
-                                  "Tiraminsu Matcha"
+                                  "Tiramisu Matcha"
                                 ]
                               }
                             ]
@@ -8806,7 +8806,7 @@
                         "tag": "div",
                         "props": {
                           "className": "sk-row",
-                          "data-search": "Golden Winter Tiraminsu Kaffee "
+                          "data-search": "Golden Winter Tiramisu Kaffee "
                         },
                         "children": [
                           {
@@ -8817,7 +8817,7 @@
                                 "tag": "span",
                                 "props": {},
                                 "children": [
-                                  "Tiraminsu Kaffee"
+                                  "Tiramisu Kaffee"
                                 ]
                               }
                             ]
@@ -9981,7 +9981,7 @@
                         "tag": "div",
                         "props": {
                           "className": "sk-row",
-                          "data-search": "Sushi Box 18 1× Nigiri Inagi, 1× Nigiri Avocado, 4× IO Avocado-Gurke, 4× IO Mango-Paprika"
+                          "data-search": "Sushi Box 18 1× Nigiri Inari, 1× Nigiri Avocado, 4× IO Avocado-Gurke, 4× IO Mango-Paprika"
                         },
                         "children": [
                           {
@@ -9999,7 +9999,7 @@
                                 "tag": "p",
                                 "props": {},
                                 "children": [
-                                  "1× Nigiri Inagi, 1× Nigiri Avocado, 4× IO Avocado-Gurke, 4× IO Mango-Paprika"
+                                  "1× Nigiri Inari, 1× Nigiri Avocado, 4× IO Avocado-Gurke, 4× IO Mango-Paprika"
                                 ]
                               }
                             ]

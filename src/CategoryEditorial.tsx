@@ -6,7 +6,7 @@ import { menuGroups, menuImages } from './MenuPage';
 import { formatPrice, langs, localize, useLang, useLink, type Lang } from './i18n';
 import { useUI } from './content/ui';
 import { aboutText, editorial } from './content/editorial';
-import { groupText, itemName } from './content/menu';
+import { groupText, itemDescription, itemName } from './content/menu';
 
 
 type EditorialPhoto = { image: string; alt: string; caption: string };
@@ -146,10 +146,10 @@ function storyIn(lang: Lang, index: number): Editorial | undefined {
 type Product = { name: string; price: string; description?: string; group: string; anchor: string };
 const productSets: { title: string; intro: string; pick: (all: Product[]) => Product[] }[] = [
   { title: 'Unsere Bubble Teas', intro: 'Milk Tea und Fruit Tea in M und L. Toppings wie Tapioka, Jelly oder Popping Boba kommen für 0,50 € dazu.', pick: all => all.filter(p => p.anchor === 'milchtee' || p.anchor === 'eistee') },
-  { title: 'Unsere Matcha-Drinks', intro: 'Alle Matcha-Varianten in M und L, frisch aufgeschlagen. Dazu Matcha als Milk Tea, Cream und Bingsu.', pick: all => [...all.filter(p => p.anchor === 'matcha'), ...all.filter(p => ['Matcha Milk Tea', 'Taro Matcha Cream', 'Biscoff Matcha', 'Tiraminsu Matcha', 'Matcha Bingsu'].includes(p.name))] },
+  { title: 'Unsere Matcha-Drinks', intro: 'Alle Matcha-Varianten in M und L, frisch aufgeschlagen. Dazu Matcha als Milk Tea, Cream und Bingsu.', pick: all => [...all.filter(p => p.anchor === 'matcha'), ...all.filter(p => ['Matcha Milk Tea', 'Taro Matcha Cream', 'Biscoff Matcha', 'Tiramisu Matcha', 'Matcha Bingsu'].includes(p.name))] },
   { title: 'Sushi & Poke-Bowls', intro: 'Maki, Inside-Out, Futo und Sushi-Boxen sowie drei Poke-Bowls, frisch zubereitet und auch zum Mitnehmen.', pick: all => [...all.filter(p => p.anchor === 'bowls'), ...all.filter(p => p.anchor === 'sushi')] },
   { title: 'Unsere Bánh Mì', intro: 'Vier Varianten im knusprigen Baguette, mit hausgemachter Pate und frischem Gemüse.', pick: all => all.filter(p => p.anchor === 'banh-mi') },
-  { title: 'Unsere Kaffees', intro: 'Vietnamesischer Kaffee, Eiskaffee und Caramel Kaffee Latte, im Winter dazu Biscoff und Tiramisu Kaffee.', pick: all => [...all.filter(p => ['Vietnamesischer Kaffee', 'Eiskaffee mit Milch', 'Caramel Kaffee Latte', 'Biscoff Kaffee', 'Tiraminsu Kaffee', 'Biscoff Latte'].includes(p.name))] },
+  { title: 'Unsere Kaffees', intro: 'Vietnamesischer Kaffee, Eiskaffee und Caramel Kaffee Latte, im Winter dazu Biscoff und Tiramisu Kaffee.', pick: all => [...all.filter(p => ['Vietnamesischer Kaffee', 'Eiskaffee mit Milch', 'Caramel Kaffee Latte', 'Biscoff Kaffee', 'Tiramisu Kaffee', 'Biscoff Latte'].includes(p.name))] },
 ];
 const allProducts: Product[] = menuGroups.flatMap(g => g.items.map(i => ({ ...i, group: g.title, anchor: g.id })));
 export function CategoryProducts({ index }: { index: number }) {
@@ -160,7 +160,7 @@ export function CategoryProducts({ index }: { index: number }) {
   const set = productSets[index];
   if (!set) return null;
   const text = editorial[lang]?.products[index] ?? set;
-  const items = set.pick(allProducts).map(item => ({ ...item, label: itemName(lang, item.name), badge: groupText(lang, { id: item.anchor, title: item.group }).title.split(' · ')[0], price: formatPrice(lang, item.price) }));
+  const items = set.pick(allProducts).map(item => ({ ...item, label: itemName(lang, item.name), description: itemDescription(lang, item.description), badge: groupText(lang, { id: item.anchor, title: item.group }).title.split(' · ')[0], price: formatPrice(lang, item.price) }));
   const textOnly = items.some(i => !menuImages[i.name]);
   const collapsible = items.length > 9;
   return <section className="section section--lg" id="sorten" aria-labelledby="sorten-title">
