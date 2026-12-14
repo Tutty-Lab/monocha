@@ -13,7 +13,7 @@ export function PostCard({ post }: { post: BlogPost }) {
   const href = useLink()(`/blog/${post.slug}/`);
   const readMore = useUI().blogUi.readMore;
   return <article className="post-card">
-    <a className="post-card__media" href={href} tabIndex={-1} aria-hidden="true"><ResponsiveImage src={`/images/${post.image}`} alt={post.alt} width={1067} height={1600} loading="lazy" sizes="(max-width: 760px) 100vw, 33vw" /></a>
+    <a className="post-card__media" href={href} tabIndex={-1} aria-hidden="true"><ResponsiveImage src={post.image.startsWith('/') ? post.image : `/images/${post.image}`} alt={post.alt} width={1067} height={1600} loading="lazy" sizes="(max-width: 760px) 100vw, 33vw" /></a>
     <span className="mono">{post.category}</span>
     <h3 className="t-card"><a href={href}>{post.title}</a></h3>
     <p>{post.description}</p>

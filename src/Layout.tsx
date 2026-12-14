@@ -12,11 +12,11 @@ export function Crumbs({ items }: { items: Crumb[] }) {
 /** Full-bleed photo with title in the lower left, followed by a rounded sheet. */
 export function PageHero({ image, alt, crumbs, children }: { image: string; alt: string; crumbs?: Crumb[]; children: React.ReactNode }) {
   return <section className="page-hero">
-    <ResponsiveImage src={`/images/${image}`} alt={alt} width={2400} height={1350} loading="eager" fetchPriority="high" sizes="(max-width: 1024px) 100vw, 50vw" />
+    <ResponsiveImage src={image.startsWith('/') ? image : `/images/${image}`} alt={alt} width={2400} height={1350} loading="eager" fetchPriority="high" sizes="(max-width: 1024px) 100vw, 50vw" />
     <div className="page-hero__body">{crumbs && <Crumbs items={crumbs} />}{children}</div>
   </section>;
 }
 
 export function Photo({ image, alt, sizes, eager = false, className }: { image: string; alt: string; sizes?: string; eager?: boolean; className?: string }) {
-  return <ResponsiveImage className={className} src={`/images/${image}`} alt={alt} width={1067} height={1600} loading={eager ? 'eager' : 'lazy'} sizes={sizes} />;
+  return <ResponsiveImage className={className} src={image.startsWith('/') ? image : `/images/${image}`} alt={alt} width={1067} height={1600} loading={eager ? 'eager' : 'lazy'} sizes={sizes} />;
 }

@@ -471,10 +471,11 @@ html:not(.past-fold) .maps-cta-floating, html:not(.past-fold) .ig-floating { opa
 .home-hero__address span + span::before { content: '· '; }
 .home-hero .btn { flex: none; }
 /* Route planen with a small round Instagram button beside it, same height as the pill. */
-.home-hero__actions { flex: none; display: flex; align-items: stretch; gap: 10px; }
-.home-hero__ig { flex: none; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--cream); color: var(--petrol); transition: background-color .3s; }
+.home-hero__actions { flex: none; display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; }
+.home-hero__ig { flex: 0 0 52px; width: 52px; height: 52px; min-width: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--cream); color: var(--petrol); transition: background-color .3s; }
 .home-hero__ig:hover { background: #fff; }
-.home-hero__ig svg { width: 46%; height: 46%; }
+.home-hero__ig svg { display: block; width: 24px; height: 24px; }
+.home-hero__actions > .btn { min-height: 52px; box-sizing: border-box; }
 .home-hero .btn, .page-hero .btn, .home-brand .btn { background: var(--cream); color: var(--petrol); box-shadow: none; }
 .home-hero .btn:hover, .page-hero .btn:hover, .home-brand .btn:hover { background: #fff; color: var(--petrol); }
 
@@ -550,8 +551,8 @@ html:not(.past-fold) .maps-cta-floating, html:not(.past-fold) .ig-floating { opa
   .home-hero__title { font-size: min(56px, 14cqi); }
   .home-hero__address span { display: block; }
   .home-hero__address span + span::before { content: none; }
-  .home-hero__actions { margin-top: 24px; }
-  .home-hero .btn { flex: 1 1 auto; padding: .6em 1em; font-size: 20px; }
+  .home-hero__actions { margin-top: 24px; width: 100%; }
+  .home-hero .btn { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 12px 16px; font-size: clamp(14px, 3.8vw, 18px); white-space: normal; text-align: center; line-height: 1.25; }
 }
 @media (max-width: 1024px) {
   .home-brand__body { grid-template-columns: minmax(0, 1fr); }
@@ -623,3 +624,10 @@ main:has(> .visit--inset:last-child) + .site-footer { --above: var(--paper); }
   .link-cards > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 360px) { .page-hero .t-title { font-size: 1.45rem; } }
+/* Small screens: keep shared FAQ rows readable without oversized tap regions. */
+@media(max-width:760px){
+ .faq-q{gap:12px;padding-block:20px;overflow-wrap:anywhere}
+ .faq-a p{padding-bottom:22px;margin-top:0}
+ .actions{min-width:0;max-width:100%;flex-wrap:wrap}
+ .actions>.btn{max-width:100%;white-space:normal;text-align:center;line-height:1.25}
+}

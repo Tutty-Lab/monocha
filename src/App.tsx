@@ -187,7 +187,7 @@ export default function App({ path }: { path: string }) {
   const known = !(lang !== 'de' && isGermanOnly(base));
   const index = known ? categories.findIndex(c => c.href === base) : -1;
   const post = blogPosts.find(item => base === `/blog/${item.slug}/`);
-  const redesigned = lang === 'de' && hasRedesign(base);
+  const redesigned = hasRedesign(base);
   const heroPage = redesigned || base === '/' || index >= 0 || base === '/ueber-monocha/' || Boolean(post);
   const content = !known ? <NotFound />
     : base === '/' ? <HomeExperience />
